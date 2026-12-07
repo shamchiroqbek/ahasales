@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHA Product Line-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright tech promo page, crisp and confident, like a product launch site.
+   IDEA: a showroom turntable: every product sits on its own lit plinth and turns.
+   PICTURE: live 3D models (panels as real boxes, other products as lit cut-outs) in a shared renderer.
+   COLOUR and TYPE: white and mist #f3f5fa, ink #14161c, AHA red #e3262f, soft sky glow; Inter 800 headings.
+   LAYOUT: pill nav on top (About first), About promo page, category pages with turntable cards and a detail sheet. */
+:root{color-scheme:light;--bg:#f3f5fa;--paper:#fff;--ink:#14161c;--mute:#5f6372;--line:#e4e6ee;--red:#e3262f;--soft:#fff1f1;--chip:#f1f3f8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 85% -10%,#ffe3e4 0,transparent 60%),radial-gradient(800px 600px at -10% 20%,#e3ecff 0,transparent 60%)}
+button,input{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{margin-right:10px;cursor:pointer;background:none;border:0;padding:4px 0;display:flex;align-items:center}.logo img{height:30px;width:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--chip);padding:4px;border-radius:999px}
+.tab{border:0;background:none;padding:9px 15px;min-height:42px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--mute);white-space:nowrap}
+.tab:hover{color:var(--ink);background:#fff}
+.tab[aria-selected=true]{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(227,38,47,.3)}
+.tab small{font-weight:500;opacity:.75;margin-left:6px}
+.langs{margin-left:auto;display:flex;gap:2px;background:var(--chip);padding:4px;border-radius:999px}.lang{border:0;background:none;border-radius:999px;padding:7px 12px;min-height:38px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}.lang[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.search{flex:1 1 100%;order:4;position:relative}.search[hidden]{display:none}
+.search input{width:100%;min-height:48px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 16px 0 40px;font-size:16px}
+.search svg{position:absolute;left:16px;top:15px;width:18px;height:18px;color:var(--mute)}
+input:focus-visible,button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 20px rgba(227,38,47,.25)}
+.btn[aria-disabled=true]{background:var(--chip);color:var(--mute);box-shadow:none;cursor:default;border-color:var(--line)}
+.btn svg{width:18px;height:18px;flex:none}.btn.busy{opacity:.6;pointer-events:none;cursor:progress}
+.chipline{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mute)}
+.chipline i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.04;margin:14px 0 14px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h3{margin:0}
+.lead{font-size:18px;color:var(--mute);max-width:56ch;margin:0}
+.sec{padding:clamp(36px,5vw,72px) 0}
+.sec>.wrap>p.lead{margin-bottom:26px}
+/* About */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-top:clamp(28px,4vw,56px)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.stage-hero{position:relative;height:clamp(320px,42vw,520px)}
+.stage-hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:13px;color:var(--mute);background:rgba(255,255,255,.85);padding:4px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.fact b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.fact b em{font-style:normal;color:var(--red)}
+.fact span{color:var(--mute);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:20px}
+.box p{margin:0;color:var(--mute);font-size:15px}
+.box ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.box .ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--red)}
+.box .ic svg{width:24px;height:24px}
+.box .btn{margin-top:auto;align-self:flex-start}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.photo{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.locs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:18px 0 0;padding:0;list-style:none}
+.locs li{border-left:3px solid var(--red);padding-left:12px}
+.locs b{display:block;font-size:15px}.locs span{font-size:14px;color:var(--mute)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kv b{display:block;font-size:22px;font-weight:800}.kv span{font-size:13.5px;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.strip .photo{aspect-ratio:16/10}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* Category */
+.pagehead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding:clamp(28px,4vw,52px) 0 10px}
+.subs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.sub{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;min-height:42px;cursor:pointer;font-weight:600;font-size:14px}
+.sub[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gh{font-size:22px;margin:32px 0 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gh small{font-size:14px;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(20,22,28,.05)}
+.stage{position:relative;height:240px;background:radial-gradient(70% 55% at 50% 45%,#fff 0,#f2f4f9 100%);cursor:pointer}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage img{object-fit:contain;padding:18px}
+.badge3d{position:absolute;right:12px;top:12px;font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute);pointer-events:none}
+.card .bd{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{display:inline-block;background:var(--soft);color:var(--red);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;align-self:flex-start;white-space:nowrap}
+.model{font-size:21px;font-weight:800;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.subt{color:var(--mute);font-size:14px;margin:-4px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.stats div{background:var(--chip);border-radius:12px;padding:8px 10px}
+.stats b{display:block;font-size:15px;line-height:1.25}.stats span{font-size:12.5px;color:var(--mute);line-height:1.3;display:block}
+.opt{display:flex;flex-direction:column;gap:6px}
+.opt label{font-size:13px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;min-width:44px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.acts .btn{flex:1 1 auto}
+.empty{padding:40px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:22px;margin-top:24px}
+.empty .btn{margin:6px}
+.ov{position:fixed;inset:0;background:rgba(20,22,28,.45);backdrop-filter:blur(4px);z-index:20;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.ov.on{display:flex}
+.sheet{background:#fff;border-radius:26px;max-width:1000px;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;position:relative}
+.sheet .stage{height:auto;min-height:440px}
+.sheet .bd{padding:28px;display:flex;flex-direction:column;gap:12px}
+.sheet .model{font-size:clamp(24px,3vw,32px)}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:22px;line-height:1;z-index:2}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);width:38%;padding-right:12px}
+footer{background:#fff;border-top:1px solid var(--line);font-size:14px;color:var(--mute);margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;padding-top:32px;padding-bottom:32px;justify-content:space-between}
+footer b{color:var(--ink)}footer p{margin:4px 0}
+
+/* ---- hero carousel ---- */
+.car{position:relative;height:clamp(420px,58vw,640px);overflow:hidden;background:#0d0f14;color:#fff}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 4.2s ease-out}
+.slide.on>img.bg{transform:scale(1)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,14,.78) 0,rgba(8,10,14,.45) 42%,rgba(8,10,14,0) 75%)}
+.slide.light{background:radial-gradient(70% 90% at 72% 55%,#ffffff 0,#e9ecf3 55%,#dfe3ec 100%);color:var(--ink)}
+.slide.light:after{display:none}
+.slide .prod{position:absolute;right:6%;bottom:0;height:94%;max-width:55%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(20,22,28,.18));transform:translateY(24px);opacity:0;transition:all 1s ease .2s}
+.slide.on .prod{transform:none;opacity:1}
+.slide.wide .prod{top:50%;bottom:auto;height:auto;width:min(52%,760px);max-width:none;right:4%;transform:translateY(-44%);filter:drop-shadow(0 34px 44px rgba(20,22,28,.22))}
+.slide.wide.on .prod{transform:translateY(-50%)}
+.slide.wide:before{content:"";position:absolute;right:2%;top:50%;width:min(58%,860px);aspect-ratio:1.9;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(226,31,38,.10),transparent 70%);pointer-events:none}
+.slide .txt{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.slide .txt>*{max-width:560px;opacity:0;transform:translateY(16px);transition:all .8s ease}
+.slide.on .txt>*{opacity:1;transform:none}
+.slide.on .txt>*:nth-child(2){transition-delay:.12s}.slide.on .txt>*:nth-child(3){transition-delay:.24s}.slide.on .txt>*:nth-child(4){transition-delay:.36s}
+.slide .kick{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ff5c63}
+.slide.light .kick{color:var(--red)}
+.slide h1{color:inherit;margin:12px 0;font-size:clamp(30px,3.9vw,52px)}
+body{word-break:keep-all;overflow-wrap:break-word}
+.slide p{font-size:18px;opacity:.85;margin:0}
+.slide .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.slide .btn.glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
+.slide.light .btn.glass{background:#fff;border-color:var(--line);color:var(--ink)}
+.dots{position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:8px}
+.dots button{width:34px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.4);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button[aria-current=true]:after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:fill 3s linear forwards}
+.car.paused .dots button[aria-current=true]:after{animation-play-state:paused}
+.car.light-on .dots button{background:rgba(20,22,28,.18)}.car.light-on .dots button[aria-current=true]:after{background:var(--ink)}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.arr{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.car.light-on .arr{background:rgba(255,255,255,.8);color:var(--ink);border-color:var(--line)}
+.arr.l{left:16px}.arr.r{right:16px}
+@media(max-width:700px){.arr{display:none}.slide:after{background:linear-gradient(0deg,rgba(8,10,14,.85) 0,rgba(8,10,14,.35) 60%,rgba(8,10,14,.1) 100%)}.slide .txt{justify-content:flex-end;padding-bottom:64px}.slide .prod{height:58%;right:50%;transform:translateX(50%);top:6%;bottom:auto;max-width:90%}.slide.on .prod{transform:translateX(50%)}.slide.light .txt{justify-content:flex-end}.slide.wide .prod{width:88%;top:7%;right:50%;transform:translateX(50%)}.slide.wide.on .prod{transform:translateX(50%)}.slide.wide:before{display:none}}
+
+.slide .acts .btn{flex:none}.slide .acts .btn.red{min-width:180px}
+.slide.wide .txt>*{max-width:min(500px,40vw)}
+.slide.wide h1{font-size:clamp(30px,3.6vw,52px)}
+@media(max-width:700px){.car{height:600px}.slide.wide .txt>*{max-width:none}.slide.wide .txt{padding-bottom:56px}.slide.wide .prod{width:auto!important;height:31%;top:5%!important}.slide.wide p{font-size:16px}.slide.light:not(.wide) .prod{height:33%;top:4%}.slide.light .txt{padding-bottom:56px}}
+/* ---- product finder ---- */
+.tab.find{color:var(--red)}.tab.find[aria-selected=true]{background:var(--red);color:#fff}
+.finder{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start}
+.fcats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.fcat{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 16px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-width:150px;text-align:left}
+.fcat small{font-weight:500;color:var(--mute)}
+.fcat[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.fcat[aria-pressed=true] small{color:#c8ccd6}
+.fside{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;max-height:calc(100vh - 116px);overflow:auto}
+.fside h4{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fgroup{padding:14px 0;border-top:1px solid var(--line)}.fgroup:first-of-type{border-top:0;padding-top:4px}
+.fgroup .chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;min-height:34px;font-size:14px;font-weight:600;cursor:pointer}
+.fchip small{font-weight:500;color:var(--mute);margin-left:4px}
+.fchip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.fchip[aria-pressed=true] small{color:#ffd6d8}
+.fchip:disabled{opacity:.35;cursor:default}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.fhead b{font-size:20px}
+.fsel{display:flex;flex-wrap:wrap;gap:6px}
+.fsel button{border:0;background:var(--soft);color:var(--red);border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px}
+.fres{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.fcard .stage{height:170px}
+.fcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fcard .model{font-size:17px;margin:0}
+.fcard .tags{display:flex;flex-wrap:wrap;gap:5px}
+.fcard .tags span{background:var(--chip);border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:600;color:#3b3f4a}
+.fcard .acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}.fcard .acts .btn{min-height:38px;padding:0 12px;font-size:13.5px;flex:1 1 auto}
+.fmore{display:flex;justify-content:center;margin-top:20px}
+.ftoggle{display:none}
+@media(max-width:900px){.finder{grid-template-columns:1fr}.fside{position:static;max-height:none;display:none}.fside.open{display:block}.ftoggle{display:inline-flex}}
+@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}.sheet .stage{min-height:320px}}
+@media(max-width:600px){.logo img{height:24px}.langs{margin-left:auto}.lang{padding:6px 9px;font-size:13px}.tabs{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between}.tab{padding:9px 10px;font-size:14px;flex:none}.tab small{display:none}.locs,.kv,.strip{grid-template-columns:1fr}.sheet .bd{padding:20px}.lead{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <button class="logo" data-cat="about" aria-label="AHA home"><img src="logo.png" alt="AHA"></button>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search all products, e.g. A200, 86, air sterilizer" aria-label="Search models" autocomplete="off">
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer id="footer"></footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Product details"><div class="sheet" id="sheet"></div></div>
+
+<script src="data.js"></script>
+<script src="pdfs.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n_data.js"></script>
+<script>
+{
+let LANG = "ko"; // the site always opens in Korean; visitors can switch with the language buttons
+const t = (k, o) => { let v = (UI[LANG] && UI[LANG][k]) || UI.en[k] || k; if (o) for (const x in o) v = v.split("{" + x + "}").join(o[x]); return v; };
+const TR = s => (LANG !== "en" && DT[LANG] && DT[LANG][s]) || s;
+const A = () => ABOUT[LANG] || ABOUT.en;
+Object.assign(UI.en, {
+  find: "Find your product", findChip: "Product finder", findLead: "Choose the specs you need and see every matching model instantly.",
+  filters: "Filters", nofilters: "All smart podiums are shown — open one to compare full specs.", results: "{n} matching products", reset: "Clear all",
+  more: "Show {n} more", fnone: "No product matches all these filters.", explore: "Explore {c}", c_panels: "Interactive panels", c_podiums: "Smart podiums", c_acc: "Accessories & parts",
+  yes: "Yes", no: "No", f_size: "Screen size", f_line: "Product line", f_led: "Display type", f_android: "Android version", f_ram: "RAM", f_rom: "Storage",
+  f_cam: "Built-in camera & mic", f_bond: "Glass bonding", f_wifi: "Wi-Fi", f_touch: "Touch response", f_edla: "Google EDLA certified", f_audio: "Speakers",
+  f_type: "Product type", f_power: "Output", f_cover: "Coverage area",
+  s0k: "Interactive flat panels", s0h: "4K classroom displays, 65 to 110 inches", s0p: "Google EDLA certified panels with 8K cameras and QLED options — five lines, from Premium to Specialized.",
+  s1k: "EVC", s1h: "Fast chargers built for growing networks", s1p: "Rabbit & Turtle DC and AC chargers, from slim wall boxes to high-power dispensers.",
+  s2k: "Edutech", s2h: "Smart podiums for the modern classroom", s2p: "Podiums with dual touch pen displays, wireless mics and built-in sound that put the whole classroom at the teacher's fingertips.",
+  s3k: "Healthcare · Puritopia", s3h: "Clean, sterilized air for every space", s3p: "Plasma air sterilizers with 99.9% sterilization for spaces from 33 to 496 m².",
+  s4k: "Smart AC charging", s4h: "Slim wall chargers for homes and workplaces", s4p: "7 kW and 11 kW AC chargers with OCPP 1.6 and RFID, for wall or stand mounting.",
+  s5k: "Made in Uzbekistan", s5h: "Korean technology, built in Fergana", s5p: "Our Fergana factory brings AHA products closer to customers across Central Asia."
+});
+Object.assign(UI.ko, {
+  find: "제품 찾기", findChip: "제품 검색", findLead: "필요한 사양을 선택하면 조건에 맞는 모델을 바로 보여드립니다.",
+  filters: "필터", nofilters: "모든 스마트 교탁이 표시됩니다. 제품을 열어 전체 사양을 비교해 보세요.", results: "조건에 맞는 제품 {n}개", reset: "모두 지우기",
+  more: "{n}개 더 보기", fnone: "모든 조건에 맞는 제품이 없습니다.", explore: "{c} 보기", c_panels: "전자칠판", c_podiums: "스마트 교탁", c_acc: "액세서리·부품",
+  yes: "있음", no: "없음", f_size: "화면 크기", f_line: "제품 라인", f_led: "디스플레이 종류", f_android: "안드로이드 버전", f_ram: "RAM", f_rom: "저장 용량",
+  f_cam: "카메라·마이크 내장", f_bond: "글라스 본딩", f_wifi: "Wi-Fi", f_touch: "터치 응답 속도", f_edla: "Google EDLA 인증", f_audio: "스피커",
+  f_type: "제품 종류", f_power: "출력", f_cover: "적용 면적",
+  s0k: "전자칠판", s0h: "65~110인치 4K 교실용 디스플레이", s0p: "8K 카메라와 QLED 옵션을 갖춘 Google EDLA 인증 전자칠판 — 프리미엄부터 스페셜라이즈드까지 5개 라인.",
+  s1k: "EVC", s1h: "성장하는 충전 네트워크를 위한 급속충전기", s1p: "슬림한 벽부형부터 고출력 디스펜서까지, Rabbit & Turtle DC·AC 충전기.",
+  s2k: "에듀테크", s2h: "미래형 교실을 위한 스마트 교탁", s2p: "듀얼 터치 펜 디스플레이·무선 마이크·음향 시스템을 하나로 담아 교실 전체를 손끝으로 다루는 스마트 교탁.",
+  s3k: "헬스케어 · 퓨리토피아", s3h: "모든 공간에 깨끗하고 살균된 공기", s3p: "33~496m² 공간용, 살균율 99.9% 플라즈마 공기살균기.",
+  s4k: "스마트 완속충전", s4h: "가정과 사업장을 위한 슬림 벽부형 충전기", s4p: "OCPP 1.6·RFID 지원 7kW·11kW 완속충전기, 벽부형·스탠드형 설치 가능.",
+  s5k: "우즈베키스탄 생산", s5h: "한국 기술, 페르가나에서 생산", s5p: "페르가나 공장이 중앙아시아 고객에게 AHA 제품을 더 가까이 전합니다."
+});
+Object.assign(UI.uz, {
+  find: "Mahsulotni topish", findChip: "Mahsulot qidiruvi", findLead: "Kerakli xususiyatlarni tanlang — mos keladigan barcha modellar darhol koʻrsatiladi.",
+  filters: "Filtrlar", nofilters: "Barcha aqlli minbarlar koʻrsatilgan — toʻliq xususiyatlarni koʻrish uchun birini oching.", results: "{n} ta mos mahsulot", reset: "Hammasini tozalash",
+  more: "Yana {n} tasini koʻrsatish", fnone: "Ushbu filtrlarga mos mahsulot topilmadi.", explore: "{c} boʻlimi", c_panels: "Interaktiv panellar", c_podiums: "Aqlli minbarlar", c_acc: "Aksessuar va qismlar",
+  yes: "Bor", no: "Yoʻq", f_size: "Ekran oʻlchami", f_line: "Mahsulot liniyasi", f_led: "Displey turi", f_android: "Android versiyasi", f_ram: "RAM", f_rom: "Xotira",
+  f_cam: "Ichki kamera va mikrofon", f_bond: "Shisha biriktirish", f_wifi: "Wi-Fi", f_touch: "Teginish tezligi", f_edla: "Google EDLA sertifikati", f_audio: "Karnaylar",
+  f_type: "Mahsulot turi", f_power: "Quvvat", f_cover: "Qamrov maydoni",
+  s0k: "Interaktiv panellar", s0h: "65–110 dyuymli 4K sinf displeylari", s0p: "8K kamera va QLED variantlari bilan Google EDLA sertifikatli panellar — Premiumdan Specializedgacha beshta liniya.",
+  s1k: "EVC", s1h: "Oʻsib borayotgan tarmoqlar uchun tezkor quvvatlagichlar", s1p: "Rabbit & Turtle DC va AC quvvatlagichlari — ixcham devor qurilmalaridan yuqori quvvatli dispenserlargacha.",
+  s2k: "Edutech", s2h: "Zamonaviy sinf uchun aqlli minbarlar", s2p: "Ikki sensorli qalam displeyi, simsiz mikrofon va ichki ovoz tizimiga ega, butun sinfni oʻqituvchi qoʻliga beradigan minbarlar.",
+  s3k: "Sogʻliqni saqlash · Puritopia", s3h: "Har bir makon uchun toza, sterillangan havo", s3p: "33–496 m² maydonlar uchun 99,9% sterillovchi plazma havo sterilizatorlari.",
+  s4k: "Aqlli AC quvvatlash", s4h: "Uy va ish joylari uchun ixcham devor quvvatlagichlari", s4p: "OCPP 1.6 va RFID bilan 7 kW va 11 kW AC quvvatlagichlar, devorga yoki stendga oʻrnatiladi.",
+  s5k: "Oʻzbekistonda ishlab chiqarilgan", s5h: "Koreya texnologiyasi, Fargʻonada ishlab chiqarilgan", s5p: "Fargʻonadagi zavodimiz AHA mahsulotlarini Markaziy Osiyo mijozlariga yaqinlashtiradi."
+});
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PDF = (typeof PDFS !== "undefined") ? PDFS : {};
+const CAT_ = (typeof CATALOGS !== "undefined") ? CATALOGS : {};
+const img = k => `img/${k}.jpg`;
+const DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>';
+const pdfBtn = m => PDF[m]
+  ? `<a class="btn red pdf" href="${esc(PDF[m])}" data-fn="${esc(PDF[m].split("/").pop())}" target="_blank" rel="noopener">${DL}${t("dl")}</a>`
+  : `<span class="btn" aria-disabled="true">${t("soon")}</span>`;
+
+// ---------- data ----------
+const applyDiff = (F, d) => F.map((r, i) => d && i in d ? (d[i] === null ? null : [r[0], d[i]]) : r).filter(Boolean);
+const sizeOf = m => +(m.match(/[A-Z](\d{2,3})[AB](\d|$)/) || [0, 0])[1];
+const val = (F, k) => (F.find(r => r[0] === k) || [])[1] || "";
+const series = [];
+EDUTECH.forEach(L => L.series.forEach(s => {
+  const models = s.models.map(([m, d, h]) => {
+    const size = sizeOf(m); const F = applyDiff(s.F, d || {}).concat(physRows(s.code, s.phys, size));
+    return { m, F, h, size, panel: true, cfg: val(F, "RAM") ? `${val(F, "RAM").replace(" GB", "")}/${val(F, "ROM")}` : "OS-free", sub: "", inch: true };
+  });
+  series.push({ line: L.line, name: s.name, code: s.code, models });
+}));
+const toItem = (a, group, cat) => ({ m: a[0], sub: a[1], tag: a[2], h: a[3], S: a[4], F: a[5], group, cat });
+const podiums = PODIUMS.map(a => toItem(a, "Smart Podiums", "edutech"));
+const acc = ACCESSORIES.map(a => toItem(a, "Accessories", "edutech"));
+const parts = PARTS.map(a => toItem(a, "Podium Parts", "edutech"));
+const evc = EVC.flatMap(g => g.items.map(a => toItem(a, g.group, "evc")));
+const pur = PURITOPIA.flatMap(g => g.items.map(a => toItem(a, g.group, "puritopia")));
+const ALL = {};
+[...podiums, ...parts, ...acc, ...evc, ...pur].forEach(p => ALL[p.m] = p);
+series.forEach(s => s.models.forEach(x => ALL[x.m] = { ...x, tag: s.name, S: [], group: s.name, cat: "edutech" }));
+
+const CATS = [
+  { id: "edutech", lk: "longEdutech" }, { id: "evc", lk: "longEvc" }, { id: "puritopia", lk: "longPuritopia" }
+];
+const LINES = ["Premium Line", "Mainstream Line", "Entry Line", "Specialized Line", "Smart Podiums", "Podium Parts", "Accessories"];
+const st = { cat: "find", line: "Premium Line", q: "", pick: {} };
+try { const s = JSON.parse(localStorage.getItem("aha-lineup") || "{}"); if (s.line) st.line = s.line; } catch (e) {}
+const match = t => !st.q || t.toLowerCase().includes(st.q);
+const seriesHit = s => s.models.filter(x => match(`${x.m} ${s.name} ${x.size}-inch ${x.sub}`));
+const itemHit = p => match(`${p.m} ${p.sub} ${p.group} ${p.tag} ${TR(p.sub)} ${TR(p.group)}`);
+const counts = () => ({
+  edutech: series.reduce((n, s) => n + seriesHit(s).length, 0) + podiums.filter(itemHit).length + acc.filter(itemHit).length + parts.filter(itemHit).length,
+  evc: evc.filter(itemHit).length, puritopia: pur.filter(itemHit).length
+});
+
+// ---------- 3D turntable (one shared WebGL renderer drawing into many canvases) ----------
+const T = { ok: false, views: new Set(), tex: {} };
+function initThree() {
+  if (!window.THREE) return;
+  try {
+    T.R = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    T.R.setClearColor(0x000000, 0);
+    T.scene = new THREE.Scene();
+    T.cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    T.scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const d = new THREE.DirectionalLight(0xffffff, 0.7); d.position.set(3, 4, 5); T.scene.add(d);
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"), gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+    gr.addColorStop(0, "rgba(20,22,28,.28)"); gr.addColorStop(1, "rgba(20,22,28,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    T.shadowTex = new THREE.CanvasTexture(c);
+    T.ok = true; document.body.classList.add("ready");
+    requestAnimationFrame(loop);
+  } catch (e) { T.ok = false; }
+}
+function tex(url) {
+  if (!T.tex[url]) { const t = new THREE.TextureLoader().load(url); t.anisotropy = 4; if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; T.tex[url] = t; }
+  return T.tex[url];
+}
+const M3D = (typeof MODELS3D !== "undefined") ? MODELS3D : {};
+const texList = p => M3D[p.m] ? (M3D[p.m].box || M3D[p.m].panel ? Object.values(M3D[p.m].faces) : M3D[p.m].isp ? [M3D[p.m].top] : M3D[p.m].wall || M3D[p.m].shell ? Object.values(M3D[p.m].faces).map(f => f.src).concat(M3D[p.m].topTex || [], (M3D[p.m].extra || []).map(e => e.src)) : [M3D[p.m].front, M3D[p.m].left, M3D[p.m].right].filter(Boolean).map(x => x.src)) : p.panel ? [] : [`cut/${p.h}.png`];
+function photoMat(url) { return new THREE.MeshBasicMaterial({ map: tex(url), transparent: true, alphaTest: 0.5 }); }
+function buildModel(p) {
+  const g = new THREE.Group();
+  let w, h;
+  const M = M3D[p.m];
+  if (M && M.panel) {
+    const { W, H, d0, d1, d2 } = M; w = W; h = H;
+    const ph = k => new THREE.MeshBasicMaterial({ map: tex(M.faces[k]) });
+    const dk = new THREE.MeshBasicMaterial({ color: 0x232427 }), dk2 = new THREE.MeshBasicMaterial({ color: 0x1d1e21 });
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(W, H, d0), [dk, dk, ph("top"), ph("bottom"), ph("front"), ph("rear")]);
+    g.add(slab);
+    const back = (bw, bh, bd, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), [dk2, dk2, dk2, dk2, dk, dk]); b.position.set(x, y, z); g.add(b); };
+    back(W * 0.6, H * 0.58, d1, W * 0.01, -H * 0.12, -d0 / 2 - d1 / 2);
+    back(W * 0.28, H * 0.11, d1 + d2, 0, H * 0.4, -d0 / 2 - (d1 + d2) / 2);
+    g.userData.full = true;
+  } else if (M && M.isp) {
+    const { W, L, t } = M, a = M.a * Math.PI / 180, D = L * Math.cos(a), lip = 0.03, ta = Math.tan(a);
+    const yu = z => lip + (D / 2 - z) * ta, inner = new THREE.Group(); g.add(inner);
+    const dk = new THREE.MeshStandardMaterial({ color: 0x2b2c30, roughness: 0.6 }), sil = new THREE.MeshStandardMaterial({ color: 0xb9bcc2, metalness: 0.7, roughness: 0.3 });
+    const zf = D / 2 - 0.42 * D, sh = new THREE.Shape(); sh.moveTo(-D / 2, 0); sh.lineTo(zf, 0); sh.lineTo(zf, yu(zf)); sh.lineTo(-D / 2, yu(-D / 2)); sh.lineTo(-D / 2, 0);
+    const bg = new THREE.ExtrudeGeometry(sh, { depth: W * 0.9, bevelEnabled: false }); bg.rotateY(-Math.PI / 2); bg.translate(W * 0.45, 0, 0);
+    inner.add(new THREE.Mesh(bg, dk));
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(W, t, L), [sil, sil, dk, dk, sil, dk]);
+    const yc = yu(0) + t / 2 / Math.cos(a); slab.rotation.x = a; slab.position.y = yc; inner.add(slab);
+    const tp = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.985, L * 0.985), new THREE.MeshBasicMaterial({ map: tex(M.top) }));
+    tp.rotation.x = -Math.PI / 2 + a; tp.position.set(0, yc + (t / 2 + 0.004) * Math.cos(a), (t / 2 + 0.004) * Math.sin(a)); inner.add(tp);
+    const top = yu(-D / 2) + t; w = W; h = top; inner.position.y = -top / 2;
+    g.userData.full = true;
+  } else if (M && M.shell) {
+    const { W, H } = M, F = M.faces, P = M.prof, [dT, dB] = M.ft, D = dB * H;
+    let lo = 0; const inner = new THREE.Group(); g.add(inner);
+    const sh = new THREE.Shape(); sh.moveTo(0, P[0][1] * H * 0.97);
+    P.forEach(([z, y]) => sh.lineTo(Math.max(0.02, Math.min(z, dT + (dB - dT) * (0.5 - y)) * 0.95) * H, y * H * 0.97)); sh.lineTo(0, P[P.length - 1][1] * H * 0.97);
+    const eg = new THREE.ExtrudeGeometry(sh, { depth: W * 0.9, bevelEnabled: false }); eg.rotateY(-Math.PI / 2); eg.translate(W * 0.45, 0, -D / 2);
+    inner.add(new THREE.Mesh(eg, new THREE.MeshStandardMaterial({ color: 0xb4b6bb, metalness: 0.4, roughness: 0.35 })));
+    const bp = new THREE.Mesh(new THREE.BoxGeometry(W * 0.97, H * 0.99, H * 0.05), new THREE.MeshStandardMaterial({ color: 0x3a3a3d, roughness: 0.6 })); bp.position.z = -D / 2 + H * 0.025 - 0.004; inner.add(bp);
+    const put = (k, fw, rotY, pos, tilt = 0) => {
+      const f = F[k], [x0, x1, y0, y1] = f.b, PW = fw / (x1 - x0), PH = H / Math.cos(tilt) / (y1 - y0);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: tex(f.src), transparent: true, alphaTest: 0.04 }));
+      const dx = (0.5 - (x0 + x1) / 2) * PW, dy = ((y0 + y1) / 2 - 0.5) * PH;
+      m.rotation.set(tilt, rotY, 0, "YXZ"); m.position.copy(pos);
+      m.position.add(new THREE.Vector3(dx, dy, 0).applyEuler(m.rotation));
+      lo = Math.min(lo, m.position.y - PH * Math.cos(tilt) / 2); inner.add(m);
+    };
+    const tl = -Math.atan((dB - dT) * 0.97);
+    put("front", W, 0, new THREE.Vector3(0, 0, ((dT + dB) / 2) * H - D / 2 + 0.006), tl);
+    put("left", D, -Math.PI / 2, new THREE.Vector3(-W / 2 - 0.004, 0, 0));
+    put("right", D, Math.PI / 2, new THREE.Vector3(W / 2 + 0.004, 0, 0));
+    const ext = -H / 2 - lo; w = Math.max(W, D) * 1.3; h = H + ext * 0.75; inner.position.y = h / 2 - H / 2;
+    g.userData.full = true;
+  } else if (M && M.wall) {
+    const { W, H, D } = M, F = M.faces, R0 = M.r * W * 0.96;
+    let lo = 0;
+    const sh = new THREE.Shape(), bw = W * 0.96 / 2, bh = H * 0.96 / 2;
+    sh.moveTo(-bw + R0, -bh); sh.lineTo(bw - R0, -bh); sh.quadraticCurveTo(bw, -bh, bw, -bh + R0); sh.lineTo(bw, bh - R0); sh.quadraticCurveTo(bw, bh, bw - R0, bh);
+    sh.lineTo(-bw + R0, bh); sh.quadraticCurveTo(-bw, bh, -bw, bh - R0); sh.lineTo(-bw, -bh + R0); sh.quadraticCurveTo(-bw, -bh, -bw + R0, -bh);
+    let eg = new THREE.ExtrudeGeometry(sh, { depth: D * 0.96, bevelEnabled: false, curveSegments: 10 }); eg.translate(0, 0, -D * 0.48);
+    const rr = (w2, d2, r) => { const s = new THREE.Shape(); s.moveTo(-w2 + r, -d2); s.lineTo(w2 - r, -d2); s.quadraticCurveTo(w2, -d2, w2, -d2 + r); s.lineTo(w2, d2 - r); s.quadraticCurveTo(w2, d2, w2 - r, d2); s.lineTo(-w2 + r, d2); s.quadraticCurveTo(-w2, d2, -w2, d2 - r); s.lineTo(-w2, -d2 + r); s.quadraticCurveTo(-w2, -d2, -w2 + r, -d2); return s; };
+    if (M.prof) { const ps = new THREE.Shape(M.prof.map(([z, y]) => new THREE.Vector2(z, y))); eg = new THREE.ExtrudeGeometry(ps, { depth: W * 0.97, bevelEnabled: false }); eg.rotateY(-Math.PI / 2); eg.translate(W * 0.485, 0, 0); }
+    if (M.vr) { eg = new THREE.ExtrudeGeometry(rr(W * 0.47, D * 0.47, M.vr * W), { depth: H * 0.995, bevelEnabled: false, curveSegments: 12 }); eg.rotateX(-Math.PI / 2); eg.translate(0, -H * 0.4975, 0); }
+    if (M.cap) {
+      const ch = M.cap.h * H, cg = new THREE.ExtrudeGeometry(rr(W * 0.5, D * 0.5, M.vr * W * 1.05), { depth: ch, bevelEnabled: true, bevelThickness: ch * 0.3, bevelSize: ch * 0.3, bevelSegments: 3, curveSegments: 12 });
+      cg.rotateX(-Math.PI / 2); cg.translate(0, H / 2, 0);
+      g.userData.cap = new THREE.Mesh(cg, new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.5 }));
+      const [sw, sd, sz] = M.cap.screen, sc = new THREE.Mesh(new THREE.BoxGeometry(sw * W, 0.01, sd * D), new THREE.MeshStandardMaterial({ color: 0x8d9096, roughness: 0.4, emissive: 0x0a1a24 }));
+      sc.position.set(0, H / 2 + ch * 1.3 + 0.005, sz * D); g.userData.scr = sc;
+    }
+    const inner = new THREE.Group(); g.add(inner);
+    if (g.userData.cap) { inner.add(g.userData.cap, g.userData.scr); }
+    if (M.legs) [-1, 1].forEach(sd => { const lg = new THREE.ExtrudeGeometry(new THREE.Shape(M.legs.prof.map(([z, y]) => new THREE.Vector2(z, y))), { depth: W * M.legs.w, bevelEnabled: false }); lg.rotateY(-Math.PI / 2); lg.translate(sd * (W * 0.485 - W * M.legs.w / 2) + W * M.legs.w / 2, 0, 0); inner.add(new THREE.Mesh(lg, new THREE.MeshStandardMaterial({ color: 0x2a2a2d, roughness: 0.6 }))); });
+    (M.extra || []).forEach(e => { const pm = new THREE.Mesh(new THREE.PlaneGeometry(e.w, e.h), new THREE.MeshBasicMaterial({ map: tex(e.src), transparent: true, alphaTest: 0.3 })); pm.rotation.x = e.rx; pm.position.set(...e.pos); inner.add(pm); });
+    if (M.topTex) { const tp = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: tex(M.topTex), transparent: true, alphaTest: 0.3 })); tp.rotation.x = -Math.PI / 2; tp.position.y = H / 2 + 0.004; inner.add(tp); }
+    inner.add(new THREE.Mesh(eg, new THREE.MeshStandardMaterial(M.color ? { color: M.color, roughness: 0.6 } : { color: 0x2f2b29, metalness: 0.35, roughness: 0.45 })));
+    const put = (k, fw, rotY, pos) => {
+      const f = F[k], [x0, x1, y0, y1] = f.b, PW = fw / (x1 - x0), PH = H / (y1 - y0);
+      const mat = new THREE.MeshBasicMaterial({ map: tex(f.src), transparent: true, alphaTest: 0.04, side: THREE.FrontSide });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), mat);
+      const dx = (0.5 - (x0 + x1) / 2) * PW, dy = ((y0 + y1) / 2 - 0.5) * PH;
+      m.rotation.y = rotY; m.position.copy(pos);
+      m.position.add(new THREE.Vector3(dx, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY)); m.position.y += dy;
+      lo = Math.min(lo, m.position.y - PH / 2); inner.add(m);
+    };
+    if (M.top) {
+      const T0 = M.top, [pw, pt, py] = T0.plate, [ft, fb] = T0.funnel, fh = py * H;
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(W * T0.vent, 0.006, D * T0.vent), new THREE.MeshStandardMaterial({ color: 0x3a3b3e, roughness: 0.8 })); vent.position.y = H / 2 + 0.003; inner.add(vent);
+      const fg = new THREE.CylinderGeometry(ft * W / Math.SQRT2, fb * W / Math.SQRT2, fh, 4, 1); fg.rotateY(Math.PI / 4);
+      const fun = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0x26272a, roughness: 0.7 })); fun.position.y = H / 2 + fh / 2; inner.add(fun);
+      const pm = new THREE.MeshStandardMaterial({ color: 0x77797e, metalness: 0.6, roughness: 0.35 });
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(pw * W, pt * H, pw * W), pm); plate.position.y = H / 2 + fh + pt * H / 2; inner.add(plate);
+      const scr = new THREE.Mesh(new THREE.BoxGeometry(pw * W * 0.55, 0.004, pw * W * 0.5), new THREE.MeshStandardMaterial({ color: 0x15161a, emissive: 0x0b2a2a, roughness: 0.3 })); scr.position.y = H / 2 + fh + pt * H + 0.002; inner.add(scr);
+    }
+    if (F.front) put("front", W, 0, new THREE.Vector3(0, 0, D / 2 + 0.004));
+    if (F.rear) put("rear", W, Math.PI, new THREE.Vector3(0, 0, -D / 2 - 0.004));
+    put("left", D, -Math.PI / 2, new THREE.Vector3(-W / 2 - 0.004, 0, 0));
+    put("right", D, Math.PI / 2, new THREE.Vector3(W / 2 + 0.004, 0, 0));
+    const ext = -H / 2 - lo, up = M.top ? (M.top.plate[2] + M.top.plate[1]) * H : M.cap ? M.cap.h * H * 1.6 : 0; w = Math.max(W, D) * 1.25; h = H + ext * 0.75 + up; inner.position.y = (h / 2) - H / 2 - up;
+    g.userData.full = true;
+  } else if (M && M.box) {
+    const { W, H, D } = M; w = W; h = H;
+    const mat = k => { let t = tex(M.faces[k]); if (M.flip && M.flip[k]) { t = t.clone(); t.needsUpdate = true; t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; } return new THREE.MeshBasicMaterial({ map: t }); };
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(W, H, D), ["right", "left", "top", "bottom", "front", "rear"].map(mat)));
+    g.userData.full = true;
+  } else if (M) {
+    const { W, H, D } = M; w = Math.max(W, D) * 1.15; h = H;
+    const c = hex => new THREE.MeshBasicMaterial({ color: hex });
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(W * 0.985, H * 0.995, D * 0.985), [c(0x2b2c2f), c(0x2b2c2f), c(0x3a3b3f), c(0x1d1e20), c(0xeeeeee), c(0x2b2c2f)]));
+    const fr = new THREE.Mesh(new THREE.PlaneGeometry(W, H * (1 + M.front.top)), photoMat(M.front.src));
+    fr.position.set(0, H * M.front.top / 2, D / 2 + 0.003); g.add(fr);
+    const L = M.left; if (L) { const lp = new THREE.Mesh(new THREE.PlaneGeometry(D * (1 + L.over), H * (1 + L.top)), photoMat(L.src));
+    lp.rotation.y = -Math.PI / 2; lp.position.set(-W / 2 - 0.003, H * L.top / 2, D * L.over / 2); g.add(lp); }
+    const Rr = M.right, rp = new THREE.Mesh(new THREE.PlaneGeometry(D * (1 + Rr.over), H * (1 + Rr.top)), photoMat(Rr.src));
+    rp.rotation.y = Math.PI / 2; rp.position.set(W / 2 + 0.003, H * Rr.top / 2, D * Rr.over / 2); g.add(rp);
+    g.userData.full = true;
+  } else if (p.panel) {
+    w = 4; h = 4 * 365 / 600;
+    const frame = new THREE.MeshStandardMaterial({ color: 0x2a2c33, metalness: 0.55, roughness: 0.35 });
+    const back = new THREE.MeshStandardMaterial({ color: 0x9a9da6, metalness: 0.6, roughness: 0.45 });
+    const front = new THREE.MeshBasicMaterial({ map: tex(img(p.h)) });
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.09), [frame, frame, frame, frame, front, back]));
+    const box = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, h * 0.5, 0.12), back); box.position.z = -0.1; g.add(box);
+    g.userData.full = true;
+  } else {
+    const t = tex(`cut/${p.h}.png`); const im = t.image;
+    const ar = im && im.width ? im.width / im.height : (p.ar || 0.8);
+    h = ar > 1.3 ? 2.6 / ar * 1.3 : 2.6; w = h * ar;
+    const geo = new THREE.PlaneGeometry(w, h);
+    for (let i = 6; i >= 1; i--) {
+      const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, color: new THREE.Color(0.55, 0.56, 0.6), side: THREE.DoubleSide }));
+      m.position.z = -i * 0.012; g.add(m);
+    }
+    g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.FrontSide })));
+    g.userData.full = false;
+  }
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.25, w * 0.45), new THREE.MeshBasicMaterial({ map: T.shadowTex, transparent: true, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = -h / 2 - 0.02; g.add(sh);
+  g.userData.size = Math.max(w, h * 1.1);
+  return g;
+}
+function attach(canvas, p, opts = {}) {
+  if (!T.ok || !canvas) return;
+  const v = { canvas, ctx: canvas.getContext("2d"), p, model: null, yaw: (Math.random() - .5) * .6, pitch: 0.08, t: Math.random() * 6, drag: null, visible: true, zoom: opts.zoom || 1, mouse: opts.mouse };
+  T.views.add(v);
+  const io = new IntersectionObserver(es => es.forEach(e => v.visible = e.isIntersecting)); io.observe(canvas); v.io = io;
+  canvas.addEventListener("pointerdown", e => { v.drag = { x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
+  canvas.addEventListener("pointermove", e => { if (!v.drag) return; v.yaw = v.drag.yaw + (e.clientX - v.drag.x) * 0.012; v.pitch = Math.max(-0.35, Math.min(0.45, v.drag.pitch + (e.clientY - v.drag.y) * 0.006)); });
+  const end = () => { v.drag = null; canvas.style.cursor = ""; };
+  canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+  canvas.tabIndex = 0; canvas.setAttribute("aria-label", `3D view of ${p.m}. Drag or use arrow keys to rotate.`);
+  canvas.addEventListener("keydown", e => { if (e.key === "ArrowLeft") v.yaw -= .3; if (e.key === "ArrowRight") v.yaw += .3; });
+}
+function detachAll(root) { for (const v of [...T.views]) if (!document.body.contains(v.canvas) || (root && root.contains(v.canvas))) { v.io.disconnect(); T.views.delete(v); } }
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last = 0;
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (now - last < 30) return; const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  for (const v of T.views) {
+    if (!v.visible || !v.canvas.isConnected) continue;
+    if (!v.model) { const ts = texList(v.p).map(tex); if (ts.some(t => !t.image || !t.image.complete)) continue; v.model = buildModel(v.p); }
+    const full = v.model.userData.full;
+    if (!v.drag && !reduce) { v.t += dt; if (full) v.yaw += dt * 0.45; else v.yaw += (Math.sin(v.t * 0.7) * 0.55 - v.yaw) * 0.04; }
+    if (!full) v.yaw = Math.max(-1.0, Math.min(1.0, v.yaw));
+    let yaw = v.yaw, pitch = v.pitch;
+    if (v.mouse && v.mouse.on && !v.drag) { yaw += v.mouse.x * 0.35; pitch += v.mouse.y * 0.12; }
+    v.model.rotation.set(pitch, yaw, 0);
+    const W = v.canvas.clientWidth, H = v.canvas.clientHeight; if (!W || !H) continue;
+    const dpr = Math.min(devicePixelRatio || 1, 2), pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    if (v.canvas.width !== pw || v.canvas.height !== ph) { v.canvas.width = pw; v.canvas.height = ph; }
+    T.R.setPixelRatio(1); T.R.setSize(pw, ph, false);
+    T.cam.aspect = W / H; T.cam.updateProjectionMatrix();
+    const s = v.model.userData.size, fitH = s / (2 * Math.tan(15 * Math.PI / 180)), dist = Math.max(fitH, fitH / T.cam.aspect * 1.05) * 1.18 / v.zoom;
+    T.cam.position.set(0, dist * 0.12, dist); T.cam.lookAt(0, -0.05, 0);
+    T.scene.add(v.model); T.R.render(T.scene, T.cam); T.scene.remove(v.model);
+    v.ctx.clearRect(0, 0, pw, ph); v.ctx.drawImage(T.R.domElement, 0, 0);
+  }
+}
+
+// ---------- renderers ----------
+const subOf = p => p.inch ? t("inch", { s: p.size }) : TR(p.sub);
+const statsHTML = S => S.length ? `<div class="stats">${S.map(([v, l]) => `<div><b>${esc(TR(v))}</b><span>${esc(TR(l))}</span></div>`).join("")}</div>` : "";
+const stageHTML = (p, big) => `<div class="stage" data-m="${esc(p.m)}"><img src="${img(p.h)}" alt="${esc(p.m)}" loading="lazy"></div>`;
+const itemCard = p => `<article class="card">${stageHTML(p)}
+  <div class="bd"><span class="tag">${esc(TR(p.tag))}</span><h3 class="model">${esc(p.m)}</h3><p class="subt">${esc(subOf(p))}</p>
+  ${statsHTML(p.S)}
+  <div class="acts">${pdfBtn(p.m)}<button class="btn" data-open="${esc(p.m)}">${t("details")}</button></div></div></article>`;
+function seriesCard(s, si) {
+  const hits = st.q ? seriesHit(s) : s.models;
+  const cur = s.models.find(x => x.m === st.pick[s.code]) || hits[0];
+  const sizes = [...new Set(s.models.map(x => x.size))].sort((a, b) => b - a);
+  const cfgs = [...new Set(s.models.map(x => x.cfg))];
+  const has = (z, c) => s.models.some(x => x.size === z && x.cfg === c);
+  const key = ["Android Version", "LED Type", "Touch Speed", "Wi-Fi"].map(k => [val(cur.F, k), k.replace(" Version", "")]).filter(r => r[0]);
+  return `<article class="card" data-series="${si}">${stageHTML(cur)}
+  <div class="bd"><span class="tag">${esc(TR(s.name))}</span><h3 class="model">${esc(cur.m)}</h3><p class="subt">${esc(subOf(cur))}</p>
+  <div class="opt"><label>${t("size")}</label><div class="chips">${sizes.map(z => `<button class="chip" data-size="${z}" aria-pressed="${z === cur.size}">${z}"</button>`).join("")}</div></div>
+  <div class="opt"><label>${t("memory")}</label><div class="chips">${cfgs.map(c => `<button class="chip" data-cfg="${esc(c)}" aria-pressed="${c === cur.cfg}" ${has(cur.size, c) ? "" : "disabled"}>${esc(TR(c).replace("/", " / "))}</button>`).join("")}</div></div>
+  ${statsHTML(key)}
+  <div class="acts">${pdfBtn(cur.m)}<button class="btn" data-open="${esc(cur.m)}">${t("allspecs")}</button></div></div></article>`;
+}
+function wireStages() {}
+const IC = {
+  edu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  air: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>',
+  ev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
+};
+function aboutHTML() {
+  const c = counts(), a = A();
+  const li = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  return `${carouselHTML()}
+  <section class="wrap"><div class="facts">
+    <div class="fact"><b>1995</b><span>${a.f1}</span></div>
+    <div class="fact"><b>70<em>+</em></b><span>${a.f2}</span></div>
+    <div class="fact"><b>320<em>+</em></b><span>${a.f3}</span></div>
+    <div class="fact"><b>206</b><span>${a.f4}</span></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>${a.whyH}</h2><p class="lead">${a.whyL}</p>
+    <div class="three">
+      <div class="box"><div class="ic">${IC.edu}</div><h3>${a.w1h}</h3><p>${a.w1p}</p></div>
+      <div class="box"><div class="ic">${IC.ev}</div><h3>${a.w2h}</h3><p>${a.w2p}</p></div>
+      <div class="box"><div class="ic">${IC.air}</div><h3>${a.w3h}</h3><p>${a.w3p}</p></div>
+    </div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <h2>${a.bizH}</h2><p class="lead">${a.bizL}</p>
+    <div class="three">
+      <div class="box"><div class="ic">${IC.edu}</div><h3>EdTech</h3>${li(a.b1)}<button class="btn" data-cat="edutech">${a.view.replace("{n}", c.edutech)}</button></div>
+      <div class="box"><div class="ic">${IC.air}</div><h3>${a.b2h}</h3>${li(a.b2)}<button class="btn" data-cat="puritopia">${a.view.replace("{n}", c.puritopia)}</button></div>
+      <div class="box"><div class="ic">${IC.ev}</div><h3>EVC</h3>${li(a.b3)}<button class="btn" data-cat="evc">${a.view.replace("{n}", c.evc)}</button></div>
+    </div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap split">
+    <div class="photo" style="aspect-ratio:1010/860"><img src="about/hq.jpg" alt="AHA Gimpo" loading="lazy"></div>
+    <div>
+      <h2>${a.netH}</h2><p class="lead">${a.netL}</p>
+      <ul class="locs">${a.locs.map(([x, y]) => `<li><b>${x}</b><span>${y}</span></li>`).join("")}</ul>
+      <p class="note">${a.subs}</p>
+    </div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap split">
+    <div>
+      <h2>${a.uzH}</h2>
+      <p class="lead">${a.uzL}</p>
+      <div class="kv">${a.k.map(([x, y]) => `<div><b>${x}</b><span>${y}</span></div>`).join("")}</div>
+      <p style="margin:0;color:var(--mute)">${a.uzP}</p>
+    </div>
+    <div class="photo" style="aspect-ratio:4/3"><img src="about/fergana.jpg" alt="AHA Uzbekistan, Fergana" loading="lazy"></div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <h2>${a.clsH}</h2><p class="lead">${a.clsL}</p>
+    <div class="strip"><div class="photo"><img src="about/class1.jpg" alt="" loading="lazy"></div><div class="photo"><img src="about/class2.jpg" alt="" loading="lazy"></div></div>
+  </div></section>
+  <section class="sec" id="contact" style="padding-top:0"><div class="wrap"><div class="box" style="flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px">
+    <div><h2 style="margin:0">${a.ctH}</h2><p style="margin:6px 0 0;color:var(--mute)">${a.ctP}</p></div>
+    <a class="btn red" href="https://aha-uz.com" target="_blank" rel="noopener">${a.visit}</a>
+  </div></div></section>`;
+}
+
+// ---------- hero carousel (3 s per slide) ----------
+const SLIDES = [
+  { k: "s0", prod: "hero/panel.png", cat: "edutech", light: true, wide: true, find: "panels" },
+  { k: "s1", img: "hero/ev.jpg", cat: "evc" },
+  { k: "s2", prod: "hero/podium.png", cat: "edutech", light: true },
+  { k: "s3", img: "hero/air.jpg", cat: "puritopia" },
+  { k: "s4", img: "hero/ac.jpg", cat: "evc" },
+  { k: "s5", img: "about/fergana.jpg", cat: "about", to: "#contact" }
+];
+const car = { i: 0, timer: null, paused: false };
+function carouselHTML() {
+  return `<section class="car" id="car" aria-roledescription="carousel" aria-label="AHA">
+  ${SLIDES.map((s, i) => `<div class="slide${s.light ? " light" : ""}${s.wide ? " wide" : ""}${i === car.i ? " on" : ""}" aria-hidden="${i !== car.i}">
+    ${s.img ? `<img class="bg" src="${s.img}" alt="" ${i ? 'loading="lazy"' : ""}>` : ""}${s.prod ? `<img class="prod" src="${s.prod}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>` : ""}
+    <div class="txt"><span class="kick">${t(s.k + "k")}</span><h1>${t(s.k + "h")}</h1><p>${t(s.k + "p")}</p>
+    <div class="acts">${s.cat === "about" ? `<a class="btn red" href="#contact">${A().contact}</a>` : `<button class="btn red" data-cat="${s.cat}">${t("explore", { c: t(s.cat) })}</button>`}<button class="btn glass" data-cat="find">${t("find")}</button></div></div></div>`).join("")}
+  <button class="arr l" data-slide="${-1}" aria-label="Previous">‹</button><button class="arr r" data-slide="${-2}" aria-label="Next">›</button>
+  <div class="dots">${SLIDES.map((s, i) => `<button data-slide="${i}" aria-label="${i + 1}" aria-current="${i === car.i}"></button>`).join("")}</div></section>`;
+}
+function goSlide(n) {
+  const el = document.getElementById("car"); if (!el) return;
+  car.i = n === -1 ? (car.i + SLIDES.length - 1) % SLIDES.length : n === -2 ? (car.i + 1) % SLIDES.length : n;
+  el.querySelectorAll(".slide").forEach((s, i) => { s.classList.toggle("on", i === car.i); s.setAttribute("aria-hidden", i !== car.i); });
+  el.querySelectorAll(".dots button").forEach((d, i) => { d.setAttribute("aria-current", i === car.i); d.replaceWith(d.cloneNode(true)); });
+  el.classList.toggle("light-on", !!SLIDES[car.i].light);
+  startCarousel(true);
+}
+function stopCarousel() { clearInterval(car.timer); car.timer = null; }
+function startCarousel(keep) {
+  stopCarousel(); const el = document.getElementById("car"); if (!el) return;
+  el.classList.toggle("light-on", !!SLIDES[car.i].light);
+  if (!keep) {
+    el.addEventListener("mouseenter", () => { car.paused = true; el.classList.add("paused"); });
+    el.addEventListener("mouseleave", () => { car.paused = false; el.classList.remove("paused"); });
+    let x0 = null; el.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+    el.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) goSlide(dx < 0 ? -2 : -1); x0 = null; });
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  car.timer = setInterval(() => { if (!car.paused && !document.hidden) goSlide(-2); }, 3000);
+}
+// ---------- product finder ----------
+const yes = v => v ? "yes" : "no";
+const bond = v => /zero/i.test(v) ? "Zero Gap" : /ocr/i.test(v) ? "OCR Bonding" : v ? "Air Gap" : "";
+const numSort = (a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0) || String(a).localeCompare(b);
+const panelItems = () => series.flatMap(s => s.models.map(x => ({ ...x, line: s.line, series: s.name, cat: "edutech" })));
+const firstStat = p => (p.S && p.S[0] && p.S[0][0]) || "";
+const FINDER = {
+  panels: { items: panelItems, facets: [
+    { id: "size", g: p => p.size + '"', sort: numSort },
+    { id: "line", g: p => p.line, tr: true, order: ["Premium Line", "Mainstream Line", "Entry Line", "Specialized Line"] },
+    { id: "led", g: p => val(p.F, "LED Type") },
+    { id: "android", g: p => val(p.F, "Android Version") },
+    { id: "ram", g: p => val(p.F, "RAM"), sort: numSort },
+    { id: "rom", g: p => val(p.F, "ROM"), sort: numSort },
+    { id: "cam", g: p => yes(val(p.F, "Camera & Array Mic")), yn: true },
+    { id: "bond", g: p => bond(val(p.F, "Air Gap (Glass ↔ OC)")) },
+    { id: "wifi", g: p => val(p.F, "Wi-Fi") },
+    { id: "touch", g: p => val(p.F, "Touch Speed") },
+    { id: "edla", g: p => yes(val(p.F, "EDLA")), yn: true },
+    { id: "audio", g: p => val(p.F, "Audio") }
+  ], tags: p => [p.size + '"', TR(p.line), val(p.F, "LED Type"), TR(p.cfg).replace("/", " / "), val(p.F, "Android Version")] },
+  podiums: { items: () => podiums, facets: [], tags: p => [TR(p.tag)] },
+  acc: { items: () => acc.concat(parts), facets: [{ id: "type", g: p => p.tag, tr: true }], tags: p => [TR(p.tag)] },
+  evc: { items: () => evc, facets: [
+    { id: "type", g: p => p.group, tr: true },
+    { id: "power", g: p => /kW(?!h)/.test(firstStat(p)) ? firstStat(p) : "", sort: numSort }
+  ], tags: p => (p.S || []).slice(0, 2).map(s => s[0]).concat(TR(p.tag)) },
+  pur: { items: () => pur, facets: [
+    { id: "type", g: p => p.group, tr: true },
+    { id: "cover", g: p => /m²/.test(firstStat(p)) ? firstStat(p) : "", sort: numSort }
+  ], tags: p => (p.S || []).slice(0, 2).map(s => s[0]) }
+};
+const FS = { cat: "panels", sel: {}, limit: 24 };
+const fOK = (p, skip) => FINDER[FS.cat].facets.every(f => f.id === skip || !(FS.sel[f.id] && FS.sel[f.id].size) || FS.sel[f.id].has(f.g(p)));
+const fLabel = (f, v) => f.yn ? t(v) : f.tr ? TR(v) : v;
+function finderSide() {
+  const D = FINDER[FS.cat], all = D.items();
+  if (!D.facets.length) return `<h4>${t("filters")}</h4><p style="color:var(--mute);margin:10px 0 0">${t("nofilters")}</p>`;
+  return `<h4>${t("filters")}</h4>` + D.facets.map(f => {
+    const vals = [...new Set(all.map(f.g).filter(Boolean))];
+    if (f.order) vals.sort((a, b) => f.order.indexOf(a) - f.order.indexOf(b)); else if (f.sort) vals.sort(f.sort); else vals.sort();
+    if (vals.length < 2) return "";
+    const sel = FS.sel[f.id] || new Set();
+    return `<div class="fgroup"><b>${t("f_" + f.id)}</b><div class="chips">${vals.map(v => {
+      const n = all.filter(p => fOK(p, f.id) && f.g(p) === v).length, on = sel.has(v);
+      return `<button class="fchip" data-facet="${f.id}" data-v="${esc(v)}" aria-pressed="${on}" ${!n && !on ? "disabled" : ""}>${esc(fLabel(f, v))}<small>${n}</small></button>`;
+    }).join("")}</div></div>`;
+  }).join("");
+}
+function finderResults() {
+  const D = FINDER[FS.cat], hits = D.items().filter(p => fOK(p));
+  const chips = D.facets.flatMap(f => [...(FS.sel[f.id] || [])].map(v => `<button data-facet="${f.id}" data-v="${esc(v)}">${esc(fLabel(f, v))} ×</button>`)).join("");
+  return `<div class="fhead"><div><b>${t("results", { n: hits.length })}</b></div><div class="fsel">${chips}${chips ? `<button data-freset>${t("reset")}</button>` : ""}</div><button class="btn ftoggle" data-ftoggle>${t("filters")}</button></div>
+  ${hits.length ? `<div class="fres">${hits.slice(0, FS.limit).map(p => `<article class="fcard">${stageHTML(p)}<div class="bd"><h3 class="model">${esc(p.m)}</h3>
+    <div class="tags">${D.tags(p).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    <div class="acts">${pdfBtn(p.m)}<button class="btn" data-open="${esc(p.m)}">${t("details")}</button></div></div></article>`).join("")}</div>
+    ${hits.length > FS.limit ? `<div class="fmore"><button class="btn" data-fmore>${t("more", { n: hits.length - FS.limit })}</button></div>` : ""}`
+    : `<div class="empty">${t("fnone")}<br><button class="btn" data-freset>${t("reset")}</button></div>`}`;
+}
+function finderHTML() {
+  const cats = [["panels", "c_panels", panelItems().length], ["podiums", "c_podiums", podiums.length], ["acc", "c_acc", acc.length + parts.length], ["evc", "evc", evc.length], ["pur", "puritopia", pur.length]];
+  return `<div class="wrap"><div class="pagehead"><div><span class="chipline"><i></i>${t("findChip")}</span><h1>${t("find")}</h1><p class="lead">${t("findLead")}</p></div></div>
+  <div class="fcats">${cats.map(([id, k, n]) => `<button class="fcat" data-fcat="${id}" aria-pressed="${FS.cat === id}">${t(k)}<small>${n} ${t("products")}</small></button>`).join("")}</div>
+  <div class="finder"><aside class="fside">${finderSide()}</aside><div id="fresults">${finderResults()}</div></div></div>`;
+}
+function rerenderFinder() {
+  const side = document.querySelector(".fside"), open = side && side.classList.contains("open"), sc = side ? side.scrollTop : 0;
+  if (side) { side.innerHTML = finderSide(); side.scrollTop = sc; if (open) side.classList.add("open"); }
+  const r = document.getElementById("fresults"); if (r) r.innerHTML = finderResults();
+}
+
+function render() {
+  stopCarousel();
+  const c = counts();
+  document.getElementById("tabs").innerHTML = `<button class="tab" role="tab" data-cat="about" aria-selected="${st.cat === "about"}">${t("about")}</button><button class="tab find" role="tab" data-cat="find" aria-selected="${st.cat === "find"}">${t("find")}</button>` + CATS.map(k => `<button class="tab" role="tab" data-cat="${k.id}" aria-selected="${k.id === st.cat}">${t(k.id)}<small>${c[k.id]}</small></button>`).join("");
+  document.documentElement.lang = LANG;
+  document.getElementById("langs").innerHTML = Object.entries(LANGS).map(([k, v]) => `<button class="lang" data-lang="${k}" aria-pressed="${k === LANG}">${v}</button>`).join("");
+  document.getElementById("q").placeholder = t("search");
+  document.getElementById("footer").innerHTML = `<div class="wrap"><div><b>${t("footerUz")}</b><p>${t("footerUzAddr")}</p></div><div><b>${t("footerHq")}</b><p>${t("footerHqAddr")}</p></div><div><p>${t("phone")}: +998 50 177 3991</p><p>${t("email")}: info@aha-uz.com</p><p><a href="https://aha-uz.com">aha-uz.com</a></p></div></div>`;
+  const main = document.getElementById("main");
+  document.querySelector(".search").hidden = st.cat === "about" || st.cat === "find";
+  if (st.cat === "about") {
+    main.innerHTML = aboutHTML(); startCarousel();
+    return;
+  }
+  if (st.cat === "find") { main.innerHTML = finderHTML(); return; }
+  const K = CATS.find(k => k.id === st.cat);
+  let h = `<div class="wrap"><div class="pagehead"><div><span class="chipline"><i></i>${c[K.id]} ${t("products")}</span><h1>${t(K.id)}</h1><p class="lead">${t(K.lk)}</p></div>${CAT_[K.id] ? `<a class="btn pdf" href="${esc(CAT_[K.id])}" data-fn="${esc(CAT_[K.id].split("/").pop())}" target="_blank" rel="noopener">${DL}${t("catalog")}</a>` : ""}</div>`;
+  let body = "";
+  if (st.cat === "edutech") {
+    if (!st.q) h += `<div class="subs">${LINES.map(l => `<button class="sub" data-line="${l}" aria-pressed="${l === st.line}">${TR(l)}</button>`).join("")}</div>`;
+    (st.q ? LINES : [st.line]).forEach(l => {
+      if (l === "Smart Podiums" || l === "Accessories" || l === "Podium Parts") {
+        const ps = (l === "Accessories" ? acc : l === "Podium Parts" ? parts : podiums).filter(itemHit);
+        if (ps.length) body += `<h3 class="gh">${TR(l)} <small>${ps.length} ${t("products")}</small></h3><div class="grid">${ps.map(itemCard).join("")}</div>`;
+      } else {
+        const ss = series.map((s, i) => [s, i]).filter(([s]) => s.line === l && seriesHit(s).length);
+        if (ss.length) body += `<h3 class="gh">${TR(l)} <small>${ss.reduce((n, [s]) => n + seriesHit(s).length, 0)} ${t("models")} · ${ss.length} ${t("series")}</small></h3><div class="grid">${ss.map(([s, i]) => seriesCard(s, i)).join("")}</div>`;
+      }
+    });
+  } else {
+    const src = st.cat === "evc" ? EVC : PURITOPIA, list = st.cat === "evc" ? evc : pur;
+    src.forEach(g => {
+      const ps = list.filter(p => p.group === g.group && itemHit(p));
+      if (ps.length) body += `<h3 class="gh">${esc(TR(g.group))} <small>${ps.length}</small></h3><div class="grid">${ps.map(itemCard).join("")}</div>`;
+    });
+  }
+  if (!body) {
+    const others = CATS.filter(k => k.id !== st.cat && c[k.id]);
+    body = `<div class="empty">${t("nomatch", { q: esc(st.q) })}${others.length ? `<br>${others.map(k => `<button class="btn" data-cat="${k.id}">${t("seein", { n: c[k.id], c: t(k.id) })}</button>`).join("")}` : ""}</div>`;
+  }
+  main.innerHTML = h + body + "</div>";
+  wireStages(main);
+}
+function openSheet(m) {
+  const p = ALL[m]; if (!p) return;
+  const sh = document.getElementById("sheet");
+  detachAll(sh);
+  sh.innerHTML = `<button class="x" id="x" aria-label="${t("close")}">×</button>${stageHTML(p, true)}
+  <div class="bd"><span class="tag">${esc(TR(p.tag))}</span><h3 class="model">${esc(p.m)}</h3><p class="subt">${esc(subOf(p))}</p>
+  ${statsHTML(p.S)}
+  <table><tbody>${p.F.map(([k, v]) => `<tr><td>${esc(TR(k))}</td><td>${esc(TR(v))}</td></tr>`).join("")}</tbody></table>
+  <div class="acts">${pdfBtn(p.m)}</div></div>`;
+  const ov = document.getElementById("ov"); ov.classList.add("on"); ov.scrollTop = 0;
+  wireStages(sh);
+  document.getElementById("x").focus();
+}
+const closeSheet = () => { const sh = document.getElementById("sheet"); detachAll(sh); sh.innerHTML = ""; document.getElementById("ov").classList.remove("on"); };
+function setCat(id) { st.cat = id; if ((id === "about" || id === "find") && st.q) { st.q = ""; document.getElementById("q").value = ""; } if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); render(); window.scrollTo(0, 0); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) { if (e.target.id === "ov") closeSheet(); return; }
+  if (t.dataset.lang) { LANG = t.dataset.lang; try { localStorage.setItem("aha-lang", LANG); } catch (er) {} const op = document.getElementById("ov").classList.contains("on") && document.querySelector("#sheet .stage"); render(); if (op) openSheet(op.dataset.m); return; }
+  if (t.dataset.cat) { setCat(t.dataset.cat); return; }
+  if (t.dataset.line) { st.line = t.dataset.line; try { localStorage.setItem("aha-lineup", JSON.stringify({ line: st.line })); } catch (er) {} render(); return; }
+  if (t.dataset.open) { openSheet(t.dataset.open); return; }
+  if (t.dataset.slide !== undefined) { goSlide(+t.dataset.slide); return; }
+  if (t.dataset.fcat) { FS.cat = t.dataset.fcat; FS.sel = {}; FS.limit = 24; render(); return; }
+  if (t.dataset.facet) { const s = FS.sel[t.dataset.facet] || (FS.sel[t.dataset.facet] = new Set()); s.has(t.dataset.v) ? s.delete(t.dataset.v) : s.add(t.dataset.v); FS.limit = 24; rerenderFinder(); return; }
+  if (t.dataset.freset !== undefined) { FS.sel = {}; FS.limit = 24; rerenderFinder(); return; }
+  if (t.dataset.fmore !== undefined) { FS.limit += 24; rerenderFinder(); return; }
+  if (t.dataset.ftoggle !== undefined) { document.querySelector(".fside").classList.toggle("open"); return; }
+  if (t.id === "x") { closeSheet(); return; }
+  const card = t.closest("[data-series]");
+  if (card && (t.dataset.size || t.dataset.cfg)) {
+    const s = series[+card.dataset.series];
+    const cur = s.models.find(x => x.m === st.pick[s.code]) || s.models[0];
+    const size = t.dataset.size ? +t.dataset.size : cur.size, cfg = t.dataset.cfg || cur.cfg;
+    const next = s.models.find(x => x.size === size && x.cfg === cfg) || s.models.find(x => x.size === size);
+    st.pick[s.code] = next.m;
+    const tmp = document.createElement("div"); tmp.innerHTML = seriesCard(s, +card.dataset.series);
+    const nc = tmp.firstElementChild; card.replaceWith(nc); detachAll(); wireStages(nc);
+  }
+});
+// clicking a card's stage (without dragging) opens details
+let downAt = null;
+document.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
+document.addEventListener("click", e => {
+  const s = e.target.closest(".card .stage, .fcard .stage"); if (!s || !downAt) return;
+  if (Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 6) openSheet(s.dataset.m);
+});
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+document.getElementById("q").addEventListener("input", e => {
+  st.q = e.target.value.trim().toLowerCase(); st.pick = {};
+  if (st.q && (st.cat === "about" || st.cat === "find")) { const c = counts(); st.cat = CATS.find(k => c[k.id])?.id || "edutech"; }
+  render();
+});
+const fromHash = () => { const h = location.hash.slice(1); if (h === "about" || h === "find" || CATS.some(k => k.id === h)) { st.cat = h; render(); } };
+window.addEventListener("hashchange", fromHash);
+fromHash(); render();
+}
+
+// PDF downloads: the viewer's frame blocks direct downloads, so hand the file to the platform's save dialog.
+{
+  let dlns = null;
+  (async () => { try { if (window.claude && claude.use) dlns = await claude.use("downloads"); } catch (e) { dlns = null; } })();
+  document.addEventListener("click", async e => {
+    const a = e.target.closest && e.target.closest("a.pdf");
+    if (!a || !dlns) return;
+    e.preventDefault();
+    if (a.classList.contains("busy")) return;
+    a.classList.add("busy");
+    try {
+      const r = await fetch(a.getAttribute("href"));
+      if (!r.ok) throw new Error("fetch " + r.status);
+      await dlns.save({ filename: a.dataset.fn || "AHA.pdf", data: await r.blob() });
+    } catch (err) {
+      if (!err || err.code !== "declined") console.warn("PDF download failed", err);
+    } finally { a.classList.remove("busy"); }
+  });
+}
+</script>
+</body>
+</html>
