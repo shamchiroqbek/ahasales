@@ -197,6 +197,26 @@ body{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:900px){.hero,.split{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}.sheet .stage{min-height:320px}}
 @media(max-width:600px){.logo img{height:24px}.langs{margin-left:auto}.lang{padding:6px 9px;font-size:13px}.tabs{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between}.tab{padding:9px 10px;font-size:14px;flex:none}.tab small{display:none}.locs,.kv,.strip{grid-template-columns:1fr}.sheet .bd{padding:20px}.lead{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* phone & Telegram Mini App layout: row 1 logo + languages, row 2 menu; compact finder */
+@media(max-width:700px){
+  header.nav .wrap{padding-top:8px;padding-bottom:8px;gap:8px}
+  .tabs{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1 1 auto;padding:8px 7px;font-size:13.5px;text-align:center;white-space:nowrap}
+  .fpage .pagehead{padding:14px 0 4px}.fpage .chipline,.fpage .lead{display:none}.fpage h1{font-size:26px;margin:0}
+  .fcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:8px -16px 10px;padding:0 16px}
+  .fcats::-webkit-scrollbar,.fgroup .chips::-webkit-scrollbar{display:none}
+  .fcat{flex:none;min-width:0;flex-direction:row;align-items:baseline;gap:5px;padding:8px 13px;border-radius:999px;font-size:14px;white-space:nowrap}
+  .fcat small{font-size:12px}
+  .fside{display:block!important;position:static;max-height:none;border:0;border-radius:0;padding:0;background:none;margin:0 0 8px;overflow:visible}
+  .fside h4,.fside>p{display:none}
+  .fgroup,.fgroup:first-of-type{display:flex;align-items:center;gap:8px;padding:3px 0;border:0}
+  .fgroup b{flex:none;width:64px;font-size:12px;line-height:1.2;color:var(--mute)}
+  .fgroup .chips{margin:0;flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:1px 0}
+  .fchip{flex:none;min-height:30px;padding:4px 9px;font-size:12.5px}
+  .ftoggle{display:none!important}
+  .fhead{margin:6px 0 10px}.fhead b{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -700,7 +720,7 @@ function finderResults() {
 }
 function finderHTML() {
   const cats = [["panels", "c_panels", panelItems().length], ["podiums", "c_podiums", podiums.length], ["acc", "c_acc", acc.length + parts.length], ["evc", "evc", evc.length], ["pur", "puritopia", pur.length]];
-  return `<div class="wrap"><div class="pagehead"><div><span class="chipline"><i></i>${t("findChip")}</span><h1>${t("find")}</h1><p class="lead">${t("findLead")}</p></div></div>
+  return `<div class="wrap fpage"><div class="pagehead"><div><span class="chipline"><i></i>${t("findChip")}</span><h1>${t("find")}</h1><p class="lead">${t("findLead")}</p></div></div>
   <div class="fcats">${cats.map(([id, k, n]) => `<button class="fcat" data-fcat="${id}" aria-pressed="${FS.cat === id}">${t(k)}<small>${n} ${t("products")}</small></button>`).join("")}</div>
   <div class="finder"><aside class="fside">${finderSide()}</aside><div id="fresults">${finderResults()}</div></div></div>`;
 }
@@ -713,7 +733,7 @@ function rerenderFinder() {
 function render() {
   stopCarousel();
   const c = counts();
-  document.getElementById("tabs").innerHTML = `<button class="tab" role="tab" data-cat="about" aria-selected="${st.cat === "about"}">${t("about")}</button><button class="tab find" role="tab" data-cat="find" aria-selected="${st.cat === "find"}">${t("find")}</button>` + CATS.map(k => `<button class="tab" role="tab" data-cat="${k.id}" aria-selected="${k.id === st.cat}">${t(k.id)}<small>${c[k.id]}</small></button>`).join("");
+  document.getElementById("tabs").innerHTML = `<button class="tab find" role="tab" data-cat="find" aria-selected="${st.cat === "find"}">${t("find")}</button>` + CATS.map(k => `<button class="tab" role="tab" data-cat="${k.id}" aria-selected="${k.id === st.cat}">${t(k.id)}<small>${c[k.id]}</small></button>`).join("") + `<button class="tab" role="tab" data-cat="about" aria-selected="${st.cat === "about"}">${t("about")}</button>`;
   document.documentElement.lang = LANG;
   document.getElementById("langs").innerHTML = Object.entries(LANGS).map(([k, v]) => `<button class="lang" data-lang="${k}" aria-pressed="${k === LANG}">${v}</button>`).join("");
   document.getElementById("q").placeholder = t("search");
