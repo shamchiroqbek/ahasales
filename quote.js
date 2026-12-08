@@ -1,6 +1,6 @@
 // Quote calculator + invoice PDF. Loaded before the main script; the main script calls initQuote(ctx).
 // Paste the Google Apps Script web-app URL here once it is deployed (see apps-script/Code.gs).
-const QUOTE_API = "";
+const QUOTE_API = "https://script.google.com/macros/s/AKfycbyv3Znxz9FtPB60BO9_NCb6QjUgKMVyOSzZaQCDH1hh3tdZqLI7EFF0A_Y0-uIZA1LCpg/exec";
 
 function initQuote(ctx) {
   const { series, podiums, parts, acc, EVC, PURITOPIA, esc, getLang, TG } = ctx;
