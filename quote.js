@@ -225,7 +225,7 @@ function initQuote(ctx) {
     let saveNote = q("savedLocal");
     if (QUOTE_API) {
       const who = TG && TG.initDataUnsafe && TG.initDataUnsafe.user ? "Telegram: " + [TG.initDataUnsafe.user.first_name, TG.initDataUnsafe.user.username && "@" + TG.initDataUnsafe.user.username].filter(Boolean).join(" ") : "Website";
-      const row = [new Date().toISOString(), inv.no, inv.date, inv.until, S.path[0] || "", S.path.slice(1, -1).join(" › "), inv.model, inv.cur, r.rate, r.c, num(S.oh), num(S.mg), r.logTotal,
+      const row = [new Date().toISOString(), inv.no, inv.date, inv.until, CAT_EN[S.path[0]] || S.path[0] || "", S.path.slice(1, -1).join(" › "), inv.model, inv.cur, r.rate, r.c, num(S.oh), num(S.mg), r.logTotal,
         inv.qty, inv.del, S.ctry, num(S.duty), num(S.vat), inv.vatShow ? "Shown" : "In price", inv.unit, inv.sub, inv.vatAmt, inv.total, who];
       try {
         // text/plain keeps this a simple request (no preflight); Google's reply is readable, so we know if the row was saved.
