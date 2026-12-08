@@ -24,7 +24,7 @@ function initQuote(ctx) {
   PURITOPIA.forEach(g => TREE.puritopia[g.group] = g.items.map(a => a[0]));
 
   const L = {
-    en: { title: "Quote", chip: "Price calculator", lead: "Pick the product, fill in the numbers in order, then create the invoice.",
+    en: { title: "Quote", lockH: "Enter password", pw: "Password", enter: "Enter", pwBad: "Wrong password.", chip: "Price calculator", lead: "Pick the product, fill in the numbers in order, then create the invoice.",
       s1: "1. Product", s2: "2. Price", s3: "3. Result", s4: "4. Invoice",
       lv: ["Category", "Type", "Line", "Series", "Model"], pick: "Choose…",
       cur: "Currency", rate: "Rate per 1 USD", rLive: "from Google Sheet", rSaved: "saved rate, edit if needed",
@@ -39,7 +39,7 @@ function initQuote(ctx) {
       saveErr: "Invoice created, but saving to the Google Sheet failed.",
       tgOpen: "Telegram can't save files. Your browser will open with the invoice ready to download.",
       inv: "Invoice ready", invLead: "Tap the button to download the PDF.", dl: "Download PDF", back: "New quote", making: "Making PDF…" },
-    ko: { title: "견적", chip: "가격 계산기", lead: "제품을 선택하고 순서대로 숫자를 입력한 뒤 인보이스를 만드세요.",
+    ko: { title: "견적", lockH: "비밀번호 입력", pw: "비밀번호", enter: "들어가기", pwBad: "비밀번호가 틀렸습니다.", chip: "가격 계산기", lead: "제품을 선택하고 순서대로 숫자를 입력한 뒤 인보이스를 만드세요.",
       s1: "1. 제품", s2: "2. 가격", s3: "3. 결과", s4: "4. 인보이스",
       lv: ["카테고리", "유형", "라인", "시리즈", "모델"], pick: "선택…",
       cur: "통화", rate: "1 USD 환율", rLive: "구글 시트 기준", rSaved: "저장된 환율, 필요하면 수정",
@@ -54,7 +54,7 @@ function initQuote(ctx) {
       saveErr: "인보이스는 만들었지만 구글 시트 저장에 실패했습니다.",
       tgOpen: "텔레그램에서는 파일을 저장할 수 없어 브라우저에서 인보이스를 엽니다.",
       inv: "인보이스 준비 완료", invLead: "버튼을 눌러 PDF를 다운로드하세요.", dl: "PDF 다운로드", back: "새 견적", making: "PDF 만드는 중…" },
-    uz: { title: "Narx", chip: "Narx kalkulyatori", lead: "Mahsulotni tanlang, raqamlarni tartib bilan kiriting va hisob-fakturani yarating.",
+    uz: { title: "Narx", lockH: "Parolni kiriting", pw: "Parol", enter: "Kirish", pwBad: "Parol notoʻgʻri.", chip: "Narx kalkulyatori", lead: "Mahsulotni tanlang, raqamlarni tartib bilan kiriting va hisob-fakturani yarating.",
       s1: "1. Mahsulot", s2: "2. Narx", s3: "3. Natija", s4: "4. Hisob-faktura",
       lv: ["Kategoriya", "Turi", "Liniya", "Seriya", "Model"], pick: "Tanlang…",
       cur: "Valyuta", rate: "1 USD kursi", rLive: "Google Sheetdan", rSaved: "saqlangan kurs, kerak boʻlsa oʻzgartiring",
@@ -140,8 +140,20 @@ function initQuote(ctx) {
         ${C !== "USD" ? `<div class="qrow"><span>× ${q("rate")}</span><b>${r.rate.toLocaleString("en-US")}</b></div>` : ""}
       </details>` : ""}`;
   }
+  // Access gate: a simple shared password (checked by hash, remembered on this device).
+  const PASS_HASH = "f89aa1820c7cea0e6da00f3c4e99e78cd21cd1541fb9a877ea36ebcb102f2248";
+  let unlocked = false;
+  try { unlocked = localStorage.getItem("aha-quote-key") === PASS_HASH; } catch (e) {}
+  const sha = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  function lockHTML() {
+    return `<div class="wrap qpage"><div class="pagehead"><div><span class="chipline"><i></i>${q("chip")}</span><h1>${q("title")}</h1></div></div>
+    <section class="qcard qlock"><h3>${q("lockH")}</h3><form class="qform" data-qlock>
+      <label class="qf"><span>${q("pw")}</span><input type="password" data-qpw autocomplete="current-password" autofocus></label>
+      <button type="submit" class="btn red qgo">${q("enter")}</button><p class="qmsg" id="qmsg" role="status"></p></form></section></div>`;
+  }
   function html() {
     if (S.invoice) return invoiceOnlyHTML();
+    if (!unlocked) return lockHTML();
     const rateNow = num(S.rate) || RATES[S.cur];
     return `<div class="wrap qpage"><div class="pagehead"><div><span class="chipline"><i></i>${q("chip")}</span><h1>${q("title")}</h1><p class="lead">${q("lead")}</p></div></div>
     <div class="qgrid">
@@ -189,6 +201,13 @@ function initQuote(ctx) {
   const msg = t => { S.msg = t; const m = document.getElementById("qmsg"); if (m) m.textContent = t; };
 
   // ---------- events (delegated once, on document) ----------
+  document.addEventListener("submit", async e => {
+    const f = e.target.closest && e.target.closest("[data-qlock]"); if (!f) return;
+    e.preventDefault();
+    const pw = f.querySelector("[data-qpw]").value;
+    if (pw && await sha(pw) === PASS_HASH) { unlocked = true; try { localStorage.setItem("aha-quote-key", PASS_HASH); } catch (er) {} refresh(page(), true); }
+    else { msg(q("pwBad")); f.querySelector("[data-qpw]").select(); }
+  });
   const page = () => document.querySelector(".qpage");
   document.addEventListener("input", e => {
     const el = e.target, p = page(); if (!p || !p.contains(el)) return;
@@ -222,7 +241,7 @@ function initQuote(ctx) {
       vatShow: S.vatShow && num(S.vat) > 0, vatPct: num(S.vat), vatAmt: r.vatAmt, total: r.total, del: S.del, ctry: S.ctry,
       catLine: [CAT_EN[S.path[0]] || S.path[0]].concat(S.path.slice(1, -1).filter(x => x !== "Panel")).join(" / ") };
     rememberNo(inv.no);
-    let saveNote = q("savedLocal");
+    let saveNote = "";
     if (QUOTE_API) {
       const who = TG && TG.initDataUnsafe && TG.initDataUnsafe.user ? "Telegram: " + [TG.initDataUnsafe.user.first_name, TG.initDataUnsafe.user.username && "@" + TG.initDataUnsafe.user.username].filter(Boolean).join(" ") : "Website";
       const row = [new Date().toISOString(), inv.no, inv.date, inv.until, CAT_EN[S.path[0]] || S.path[0] || "", S.path.slice(1, -1).join(" › "), inv.model, inv.cur, r.rate, r.c, num(S.oh), num(S.mg), r.logTotal,
@@ -231,14 +250,14 @@ function initQuote(ctx) {
         // text/plain keeps this a simple request (no preflight); Google's reply is readable, so we know if the row was saved.
         const res = await fetch(QUOTE_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "save", row }) });
         const txt = await res.text(); let d = null; try { d = JSON.parse(txt); } catch (e) {}
-        if (d && d.ok) saveNote = q("saved");
+        if (d && d.ok) saveNote = "";
         else { saveNote = q("saveErr") + " (" + (d ? JSON.stringify(d) : "HTTP " + res.status + " " + txt.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120)) + ")"; console.warn("save failed", res.status, txt); }
       } catch (err) { saveNote = q("saveErr") + " (" + (err && err.message || err) + ")"; console.warn("save failed", err); }
     }
     S.no = nextNo(S.date);
     if (TG) {
       // Telegram's in-app view can't save files: open the invoice (prices only, no cost data) in the browser.
-      msg(saveNote + " " + q("tgOpen"));
+      msg((saveNote ? saveNote + " " : "") + q("tgOpen"));
       const url = location.origin + location.pathname + "#invoice=" + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(inv)))));
       try { TG.openLink(url); } catch (er) { location.href = url; }
       return;

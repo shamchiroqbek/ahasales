@@ -202,7 +202,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
   header.nav .wrap{padding-top:8px;padding-bottom:8px;gap:8px}
   .tabs{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:1 1 auto;padding:8px 7px;font-size:13.5px;text-align:center;white-space:nowrap}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;overflow:visible}
+  .tab{padding:7px 4px;font-size:13.5px;text-align:center;white-space:nowrap;border-radius:12px;overflow:hidden;text-overflow:ellipsis;min-height:36px}
   .fpage .pagehead{padding:14px 0 4px}.fpage .chipline,.fpage .lead{display:none}.fpage h1{font-size:26px;margin:0}
   .fcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:8px -16px 10px;padding:0 16px}
   .fcats::-webkit-scrollbar,.fgroup .chips::-webkit-scrollbar{display:none}
@@ -238,7 +239,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .qdet{margin-top:10px;font-size:13px}.qdet summary{cursor:pointer;color:var(--mute);font-weight:600}.qdet .qrow{font-size:13px;padding:5px 0}
 .qwarn{color:var(--red);font-size:14px;margin:8px 0 0}
 .qgo{width:100%;margin-top:4px}.qmsg{margin:0;font-size:14px;color:var(--mute);min-height:1em}
-.qinv{max-width:520px}.qinv .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.qinv{max-width:520px}.qlock{max-width:420px}.qlock .qform{margin-top:4px}.qinv .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 @media(max-width:860px){.qgrid{grid-template-columns:1fr}.qside{position:static}}
 @media(max-width:700px){.qcard{padding:16px;border-radius:18px}.qpage .chipline,.qpage .lead{display:none}}
 </style>
@@ -263,7 +264,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <script src="pdfs.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_data.js"></script>
-<script src="quote.js?v=4"></script>
+<script src="quote.js?v=5"></script>
 <script>
 {
 // Telegram Mini App: active only when the page is opened inside Telegram
@@ -759,7 +760,7 @@ function rerenderFinder() {
 function render() {
   stopCarousel();
   const c = counts();
-  document.getElementById("tabs").innerHTML = `<button class="tab find" role="tab" data-cat="find" aria-selected="${st.cat === "find"}">${t("find")}</button>` + CATS.map(k => `<button class="tab" role="tab" data-cat="${k.id}" aria-selected="${k.id === st.cat}">${t(k.id)}<small>${c[k.id]}</small></button>`).join("") + `<button class="tab" role="tab" data-cat="quote" aria-selected="${st.cat === "quote"}">${t("quote")}</button><button class="tab" role="tab" data-cat="about" aria-selected="${st.cat === "about"}">${t("about")}</button>`;
+  document.getElementById("tabs").innerHTML = `<button class="tab find" role="tab" data-cat="find" aria-selected="${st.cat === "find"}">${t("find")}</button>` + CATS.map(k => `<button class="tab" role="tab" data-cat="${k.id}" aria-selected="${k.id === st.cat}">${t(k.id)}<small>${c[k.id]}</small></button>`).join("") + `<button class="tab" role="tab" data-cat="about" aria-selected="${st.cat === "about"}">${t("about")}</button><button class="tab" role="tab" data-cat="quote" aria-selected="${st.cat === "quote"}">${t("quote")}</button>`;
   document.documentElement.lang = LANG;
   document.getElementById("langs").innerHTML = Object.entries(LANGS).map(([k, v]) => `<button class="lang" data-lang="${k}" aria-pressed="${k === LANG}">${v}</button>`).join("");
   document.getElementById("q").placeholder = t("search");
