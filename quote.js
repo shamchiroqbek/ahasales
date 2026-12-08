@@ -227,8 +227,13 @@ function initQuote(ctx) {
       const who = TG && TG.initDataUnsafe && TG.initDataUnsafe.user ? "Telegram: " + [TG.initDataUnsafe.user.first_name, TG.initDataUnsafe.user.username && "@" + TG.initDataUnsafe.user.username].filter(Boolean).join(" ") : "Website";
       const row = [new Date().toISOString(), inv.no, inv.date, inv.until, S.path[0] || "", S.path.slice(1, -1).join(" › "), inv.model, inv.cur, r.rate, r.c, num(S.oh), num(S.mg), r.logTotal,
         inv.qty, inv.del, S.ctry, num(S.duty), num(S.vat), inv.vatShow ? "Shown" : "In price", inv.unit, inv.sub, inv.vatAmt, inv.total, who];
-      try { await fetch(QUOTE_API, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "save", row }) }); saveNote = q("saved"); }
-      catch (err) { saveNote = q("saveErr"); }
+      try {
+        // text/plain keeps this a simple request (no preflight); Google's reply is readable, so we know if the row was saved.
+        const res = await fetch(QUOTE_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "save", row }) });
+        const txt = await res.text(); let d = null; try { d = JSON.parse(txt); } catch (e) {}
+        if (d && d.ok) saveNote = q("saved");
+        else { saveNote = q("saveErr") + " (" + (d ? JSON.stringify(d) : "HTTP " + res.status + " " + txt.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120)) + ")"; console.warn("save failed", res.status, txt); }
+      } catch (err) { saveNote = q("saveErr") + " (" + (err && err.message || err) + ")"; console.warn("save failed", err); }
     }
     S.no = nextNo(S.date);
     if (TG) {
