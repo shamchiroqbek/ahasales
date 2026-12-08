@@ -217,6 +217,30 @@ body{word-break:keep-all;overflow-wrap:break-word}
   .ftoggle{display:none!important}
   .fhead{margin:6px 0 10px}.fhead b{font-size:17px}
 }
+
+/* quote calculator */
+.qgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:8px}
+.qcol{display:flex;flex-direction:column;gap:20px}.qside{position:sticky;top:150px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:0 10px 30px rgba(20,22,28,.05)}
+.qcard h3{margin:0 0 14px;font-size:17px}
+.qsel,.qform{display:flex;flex-direction:column;gap:12px}
+.qf{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}.qf>span{color:var(--mute)}.qf small{font-weight:500;color:#9a9eab}
+.qf input,.qf select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-weight:500;background:#fff;color:var(--ink)}
+.qf input[data-qlog]+input[data-qlog]{margin-top:2px}
+.qpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qlink{align-self:flex-start;border:0;background:none;color:var(--red);font-weight:600;padding:4px 0;cursor:pointer;font-size:14px}
+.qseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--chip);padding:4px;border-radius:12px}
+.qseg button{border:0;background:none;border-radius:9px;min-height:40px;font:inherit;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;padding:4px 6px}
+.qseg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.qmodel{font-weight:800;font-size:18px;margin-bottom:10px;word-break:break-word}
+.qrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.qrow span{color:var(--mute)}
+.qtot{border-bottom:0;font-size:20px;padding-top:12px}.qtot span{color:var(--ink);font-weight:700}.qtot b{color:var(--red)}
+.qdet{margin-top:10px;font-size:13px}.qdet summary{cursor:pointer;color:var(--mute);font-weight:600}.qdet .qrow{font-size:13px;padding:5px 0}
+.qwarn{color:var(--red);font-size:14px;margin:8px 0 0}
+.qgo{width:100%;margin-top:4px}.qmsg{margin:0;font-size:14px;color:var(--mute);min-height:1em}
+.qinv{max-width:520px}.qinv .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+@media(max-width:860px){.qgrid{grid-template-columns:1fr}.qside{position:static}}
+@media(max-width:700px){.qcard{padding:16px;border-radius:18px}.qpage .chipline,.qpage .lead{display:none}}
 </style>
 </head>
 <body>
@@ -239,6 +263,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <script src="pdfs.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_data.js"></script>
+<script src="quote.js"></script>
 <script>
 {
 // Telegram Mini App: active only when the page is opened inside Telegram
@@ -249,7 +274,7 @@ const t = (k, o) => { let v = (UI[LANG] && UI[LANG][k]) || UI.en[k] || k; if (o)
 const TR = s => (LANG !== "en" && DT[LANG] && DT[LANG][s]) || s;
 const A = () => ABOUT[LANG] || ABOUT.en;
 Object.assign(UI.en, {
-  find: "Find product", findChip: "Product finder", findLead: "Choose the specs you need and see every matching model instantly.",
+  quote: "Quote", find: "Find product", findChip: "Product finder", findLead: "Choose the specs you need and see every matching model instantly.",
   filters: "Filters", nofilters: "All smart podiums are shown — open one to compare full specs.", results: "{n} matching products", reset: "Clear all",
   more: "Show {n} more", fnone: "No product matches all these filters.", explore: "Explore {c}", c_panels: "Interactive panels", c_podiums: "Smart podiums", c_acc: "Accessories & parts",
   yes: "Yes", no: "No", f_size: "Screen size", f_line: "Product line", f_led: "Display type", f_android: "Android version", f_ram: "RAM", f_rom: "Storage",
@@ -263,7 +288,7 @@ Object.assign(UI.en, {
   s5k: "Made in Uzbekistan", s5h: "Korean technology, built in Fergana", s5p: "Our Fergana factory brings AHA products closer to customers across Central Asia."
 });
 Object.assign(UI.ko, {
-  find: "제품 찾기", findChip: "제품 검색", findLead: "필요한 사양을 선택하면 조건에 맞는 모델을 바로 보여드립니다.",
+  quote: "견적", find: "제품 찾기", findChip: "제품 검색", findLead: "필요한 사양을 선택하면 조건에 맞는 모델을 바로 보여드립니다.",
   filters: "필터", nofilters: "모든 스마트 교탁이 표시됩니다. 제품을 열어 전체 사양을 비교해 보세요.", results: "조건에 맞는 제품 {n}개", reset: "모두 지우기",
   more: "{n}개 더 보기", fnone: "모든 조건에 맞는 제품이 없습니다.", explore: "{c} 보기", c_panels: "전자칠판", c_podiums: "스마트 교탁", c_acc: "액세서리·부품",
   yes: "있음", no: "없음", f_size: "화면 크기", f_line: "제품 라인", f_led: "디스플레이 종류", f_android: "안드로이드 버전", f_ram: "RAM", f_rom: "저장 용량",
@@ -277,7 +302,7 @@ Object.assign(UI.ko, {
   s5k: "우즈베키스탄 생산", s5h: "한국 기술, 페르가나에서 생산", s5p: "페르가나 공장이 중앙아시아 고객에게 AHA 제품을 더 가까이 전합니다."
 });
 Object.assign(UI.uz, {
-  find: "Mahsulot", findChip: "Mahsulot qidiruvi", findLead: "Kerakli xususiyatlarni tanlang — mos keladigan barcha modellar darhol koʻrsatiladi.",
+  quote: "Narx", find: "Mahsulot", findChip: "Mahsulot qidiruvi", findLead: "Kerakli xususiyatlarni tanlang — mos keladigan barcha modellar darhol koʻrsatiladi.",
   filters: "Filtrlar", nofilters: "Barcha aqlli minbarlar koʻrsatilgan — toʻliq xususiyatlarni koʻrish uchun birini oching.", results: "{n} ta mos mahsulot", reset: "Hammasini tozalash",
   more: "Yana {n} tasini koʻrsatish", fnone: "Ushbu filtrlarga mos mahsulot topilmadi.", explore: "{c} boʻlimi", c_panels: "Panellar", c_podiums: "Minbarlar", c_acc: "Aksessuarlar",
   yes: "Bor", no: "Yoʻq", f_size: "Ekran", f_line: "Liniya", f_led: "Displey", f_android: "Android", f_ram: "RAM", f_rom: "Xotira",
@@ -322,6 +347,7 @@ const ALL = {};
 [...podiums, ...parts, ...acc, ...evc, ...pur].forEach(p => ALL[p.m] = p);
 series.forEach(s => s.models.forEach(x => ALL[x.m] = { ...x, tag: s.name, S: [], group: s.name, cat: "edutech" }));
 
+const QUOTE = initQuote({ series, podiums, parts, acc, EVC, PURITOPIA, esc, getLang: () => LANG, TG });
 const CATS = [
   { id: "edutech", lk: "longEdutech" }, { id: "evc", lk: "longEvc" }, { id: "puritopia", lk: "longPuritopia" }
 ];
@@ -733,18 +759,19 @@ function rerenderFinder() {
 function render() {
   stopCarousel();
   const c = counts();
-  document.getElementById("tabs").innerHTML = `<button class="tab find" role="tab" data-cat="find" aria-selected="${st.cat === "find"}">${t("find")}</button>` + CATS.map(k => `<button class="tab" role="tab" data-cat="${k.id}" aria-selected="${k.id === st.cat}">${t(k.id)}<small>${c[k.id]}</small></button>`).join("") + `<button class="tab" role="tab" data-cat="about" aria-selected="${st.cat === "about"}">${t("about")}</button>`;
+  document.getElementById("tabs").innerHTML = `<button class="tab find" role="tab" data-cat="find" aria-selected="${st.cat === "find"}">${t("find")}</button>` + CATS.map(k => `<button class="tab" role="tab" data-cat="${k.id}" aria-selected="${k.id === st.cat}">${t(k.id)}<small>${c[k.id]}</small></button>`).join("") + `<button class="tab" role="tab" data-cat="quote" aria-selected="${st.cat === "quote"}">${t("quote")}</button><button class="tab" role="tab" data-cat="about" aria-selected="${st.cat === "about"}">${t("about")}</button>`;
   document.documentElement.lang = LANG;
   document.getElementById("langs").innerHTML = Object.entries(LANGS).map(([k, v]) => `<button class="lang" data-lang="${k}" aria-pressed="${k === LANG}">${v}</button>`).join("");
   document.getElementById("q").placeholder = t("search");
   document.getElementById("footer").innerHTML = `<div class="wrap"><div><b>${t("footerUz")}</b><p>${t("footerUzAddr")}</p></div><div><b>${t("footerHq")}</b><p>${t("footerHqAddr")}</p></div><div><p>${t("phone")}: +998 50 177 3991</p><p>${t("email")}: info@aha-uz.com</p><p><a href="https://aha-uz.com">aha-uz.com</a></p></div></div>`;
   const main = document.getElementById("main");
-  document.querySelector(".search").hidden = st.cat === "about" || st.cat === "find";
+  document.querySelector(".search").hidden = st.cat === "about" || st.cat === "find" || st.cat === "quote";
   if (st.cat === "about") {
     main.innerHTML = aboutHTML(); startCarousel();
     return;
   }
   if (st.cat === "find") { main.innerHTML = finderHTML(); return; }
+  if (st.cat === "quote") { main.innerHTML = QUOTE.html(); return; }
   const K = CATS.find(k => k.id === st.cat);
   let h = `<div class="wrap"><div class="pagehead"><div><span class="chipline"><i></i>${c[K.id]} ${t("products")}</span><h1>${t(K.id)}</h1><p class="lead">${t(K.lk)}</p></div>${CAT_[K.id] ? `<a class="btn pdf" href="${esc(CAT_[K.id])}" data-fn="${esc(CAT_[K.id].split("/").pop())}" target="_blank" rel="noopener">${DL}${t("catalog")}</a>` : ""}</div>`;
   let body = "";
@@ -787,7 +814,7 @@ function openSheet(m) {
   document.getElementById("x").focus();
 }
 const closeSheet = () => { const sh = document.getElementById("sheet"); detachAll(sh); sh.innerHTML = ""; document.getElementById("ov").classList.remove("on"); };
-function setCat(id) { st.cat = id; if ((id === "about" || id === "find") && st.q) { st.q = ""; document.getElementById("q").value = ""; } if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); render(); window.scrollTo(0, 0); }
+function setCat(id) { st.cat = id; if ((id === "about" || id === "find" || id === "quote") && st.q) { st.q = ""; document.getElementById("q").value = ""; } if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); render(); window.scrollTo(0, 0); }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) { if (e.target.id === "ov") closeSheet(); return; }
@@ -824,10 +851,10 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 document.getElementById("q").addEventListener("input", e => {
   st.q = e.target.value.trim().toLowerCase(); st.pick = {};
-  if (st.q && (st.cat === "about" || st.cat === "find")) { const c = counts(); st.cat = CATS.find(k => c[k.id])?.id || "edutech"; }
+  if (st.q && (st.cat === "about" || st.cat === "find" || st.cat === "quote")) { const c = counts(); st.cat = CATS.find(k => c[k.id])?.id || "edutech"; }
   render();
 });
-const fromHash = () => { const h = location.hash.slice(1); if (h === "about" || h === "find" || CATS.some(k => k.id === h)) { st.cat = h; render(); } };
+const fromHash = () => { const h = location.hash.slice(1); if (QUOTE.fromHash()) { st.cat = "quote"; render(); return; } if (h === "about" || h === "find" || h === "quote" || CATS.some(k => k.id === h)) { st.cat = h; render(); } };
 window.addEventListener("hashchange", fromHash);
 fromHash(); render();
 
