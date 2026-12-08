@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <title>AHA Product Line-up</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -38,6 +39,7 @@ input:focus-visible,button:focus-visible,a:focus-visible,canvas:focus-visible{ou
 .btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 20px rgba(227,38,47,.25)}
 .btn[aria-disabled=true]{background:var(--chip);color:var(--mute);box-shadow:none;cursor:default;border-color:var(--line)}
 .btn svg{width:18px;height:18px;flex:none}.btn.busy{opacity:.6;pointer-events:none;cursor:progress}
+html.tg body{padding-bottom:env(safe-area-inset-bottom)}
 .chipline{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mute)}
 .chipline i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 h1{font-size:clamp(36px,5vw,56px);line-height:1.04;margin:14px 0 14px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
@@ -219,7 +221,10 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <script src="i18n_data.js"></script>
 <script>
 {
-let LANG = "ko"; // the site always opens in Korean; visitors can switch with the language buttons
+// Telegram Mini App: active only when the page is opened inside Telegram
+const TG = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? Telegram.WebApp : null;
+let LANG = "ko"; // the website always opens in Korean; visitors can switch with the language buttons
+if (TG) { const lc = ((TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code) || "").slice(0, 2); LANG = LANGS[lc] ? lc : "en"; }
 const t = (k, o) => { let v = (UI[LANG] && UI[LANG][k]) || UI.en[k] || k; if (o) for (const x in o) v = v.split("{" + x + "}").join(o[x]); return v; };
 const TR = s => (LANG !== "en" && DT[LANG] && DT[LANG][s]) || s;
 const A = () => ABOUT[LANG] || ABOUT.en;
@@ -805,6 +810,27 @@ document.getElementById("q").addEventListener("input", e => {
 const fromHash = () => { const h = location.hash.slice(1); if (h === "about" || h === "find" || CATS.some(k => k.id === h)) { st.cat = h; render(); } };
 window.addEventListener("hashchange", fromHash);
 fromHash(); render();
+
+// Telegram Mini App integration
+if (TG) {
+  try { TG.ready(); TG.expand(); TG.setHeaderColor("#ffffff"); TG.setBackgroundColor("#ffffff"); } catch (e) {}
+  document.documentElement.classList.add("tg");
+  // PDFs and outside links open through Telegram (its in-app browser can't download directly)
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { TG.HapticFeedback.impactOccurred("light"); } catch (er) {}
+    TG.openLink(new URL(href, location.href).href);
+  }, true);
+  // Telegram's back button closes the product sheet
+  const ov = document.getElementById("ov");
+  const syncBack = () => { try { ov.classList.contains("on") ? TG.BackButton.show() : TG.BackButton.hide(); } catch (er) {} };
+  new MutationObserver(syncBack).observe(ov, { attributes: true, attributeFilter: ["class"] });
+  TG.onEvent("backButtonClicked", () => closeSheet());
+}
 }
 
 // PDF downloads: the viewer's frame blocks direct downloads, so hand the file to the platform's save dialog.
