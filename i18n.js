@@ -33,7 +33,7 @@ const UI = {
     phone: "전화", email: "이메일"
   },
   uz: {
-    about: "Biz haqimizda", edutech: "Edutech", evc: "EVC", puritopia: "Sogʻliqni saqlash",
+    about: "Biz haqimizda", edutech: "Edutech", evc: "EVC", puritopia: "Puritopia",
     search: "Barcha mahsulotlarni qidirish, masalan A200, 86, havo sterilizatori",
     products: "ta mahsulot", product: "ta mahsulot", models: "ta model", series: "ta seriya",
     dl: "PDF yuklab olish", soon: "PDF tez orada", details: "Batafsil", allspecs: "Barcha xususiyatlar",
