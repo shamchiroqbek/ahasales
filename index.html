@@ -242,6 +242,22 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .qinv{max-width:520px}.qlock{max-width:420px}.qlock .qform{margin-top:4px}.qinv .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 @media(max-width:860px){.qgrid{grid-template-columns:1fr}.qside{position:static}}
 @media(max-width:700px){.qcard{padding:16px;border-radius:18px}.qpage .chipline,.qpage .lead{display:none}}
+
+/* AI box */
+.aibox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;margin:4px 0 14px;box-shadow:0 8px 26px rgba(227,38,47,.08)}
+.aibox:focus-within{border-color:var(--red)}
+.aiic{color:var(--red);font-size:18px;line-height:1}
+.aibox input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15.5px;background:none;color:var(--ink);padding:8px 0}
+.aibox .btn{flex:none;padding:10px 20px}
+.aiout{margin:-4px 0 18px}
+.aireply{display:flex;gap:12px;align-items:flex-start;background:#fff6f6;border:1px solid #ffd9db;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.aireply p{margin:0;flex:1;font-size:15px;line-height:1.5}
+.aiclear{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;padding:2px 4px;flex:none}
+.aimsg{display:flex;align-items:center;gap:8px;color:var(--mute);margin:0 0 12px}
+.aidot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:aip 1s infinite alternate}
+@keyframes aip{from{opacity:.25}to{opacity:1}}
+.ainote{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+@media(max-width:700px){.aibox{margin:6px 0 10px}.aibox input{font-size:15px}.aibox .btn{padding:9px 14px}}
 </style>
 </head>
 <body>
@@ -264,7 +280,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <script src="pdfs.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_data.js"></script>
-<script src="quote.js?v=5"></script>
+<script src="quote.js?v=6"></script>
 <script>
 {
 // Telegram Mini App: active only when the page is opened inside Telegram
@@ -275,7 +291,7 @@ const t = (k, o) => { let v = (UI[LANG] && UI[LANG][k]) || UI.en[k] || k; if (o)
 const TR = s => (LANG !== "en" && DT[LANG] && DT[LANG][s]) || s;
 const A = () => ABOUT[LANG] || ABOUT.en;
 Object.assign(UI.en, {
-  quote: "Quote", find: "Find product", findChip: "Product finder", findLead: "Choose the specs you need and see every matching model instantly.",
+  quote: "Quote", find: "Find product", aiPh: "Ask AI, e.g. 75-inch Android panel for classrooms", aiBtn: "Ask", aiWait: "Thinking…", aiErr: "The AI is not available right now. Try again in a minute.", aiBusy: "Too many questions right now. Wait a minute and try again.", aiOff: "The AI assistant is not set up yet.", aiNote: "AI can make mistakes. Check the spec sheet.", aiClear: "Clear", findChip: "Product finder", findLead: "Choose the specs you need and see every matching model instantly.",
   filters: "Filters", nofilters: "All smart podiums are shown — open one to compare full specs.", results: "{n} matching products", reset: "Clear all",
   more: "Show {n} more", fnone: "No product matches all these filters.", explore: "Explore {c}", c_panels: "Interactive panels", c_podiums: "Smart podiums", c_acc: "Accessories & parts",
   yes: "Yes", no: "No", f_size: "Screen size", f_line: "Product line", f_led: "Display type", f_android: "Android version", f_ram: "RAM", f_rom: "Storage",
@@ -289,7 +305,7 @@ Object.assign(UI.en, {
   s5k: "Made in Uzbekistan", s5h: "Korean technology, built in Fergana", s5p: "Our Fergana factory brings AHA products closer to customers across Central Asia."
 });
 Object.assign(UI.ko, {
-  quote: "견적", find: "제품 찾기", findChip: "제품 검색", findLead: "필요한 사양을 선택하면 조건에 맞는 모델을 바로 보여드립니다.",
+  quote: "견적", find: "제품 찾기", aiPh: "AI에게 물어보기, 예: 교실용 75인치 안드로이드 전자칠판", aiBtn: "질문", aiWait: "생각 중…", aiErr: "지금은 AI를 사용할 수 없습니다. 잠시 후 다시 시도하세요.", aiBusy: "질문이 너무 많습니다. 1분 후 다시 시도하세요.", aiOff: "AI 도우미가 아직 설정되지 않았습니다.", aiNote: "AI는 실수할 수 있습니다. 사양서를 확인하세요.", aiClear: "지우기", findChip: "제품 검색", findLead: "필요한 사양을 선택하면 조건에 맞는 모델을 바로 보여드립니다.",
   filters: "필터", nofilters: "모든 스마트 교탁이 표시됩니다. 제품을 열어 전체 사양을 비교해 보세요.", results: "조건에 맞는 제품 {n}개", reset: "모두 지우기",
   more: "{n}개 더 보기", fnone: "모든 조건에 맞는 제품이 없습니다.", explore: "{c} 보기", c_panels: "전자칠판", c_podiums: "스마트 교탁", c_acc: "액세서리·부품",
   yes: "있음", no: "없음", f_size: "화면 크기", f_line: "제품 라인", f_led: "디스플레이 종류", f_android: "안드로이드 버전", f_ram: "RAM", f_rom: "저장 용량",
@@ -303,7 +319,7 @@ Object.assign(UI.ko, {
   s5k: "우즈베키스탄 생산", s5h: "한국 기술, 페르가나에서 생산", s5p: "페르가나 공장이 중앙아시아 고객에게 AHA 제품을 더 가까이 전합니다."
 });
 Object.assign(UI.uz, {
-  quote: "Narx", find: "Mahsulot", findChip: "Mahsulot qidiruvi", findLead: "Kerakli xususiyatlarni tanlang — mos keladigan barcha modellar darhol koʻrsatiladi.",
+  quote: "Narx", find: "Mahsulot", aiPh: "AIdan soʻrang, masalan: sinf uchun 75 dyuymli Android panel", aiBtn: "Soʻrash", aiWait: "Oʻylanmoqda…", aiErr: "Hozir AI ishlamayapti. Bir daqiqadan soʻng urinib koʻring.", aiBusy: "Savollar juda koʻp. Bir daqiqa kuting.", aiOff: "AI yordamchi hali sozlanmagan.", aiNote: "AI xato qilishi mumkin. Texnik varaqni tekshiring.", aiClear: "Tozalash", findChip: "Mahsulot qidiruvi", findLead: "Kerakli xususiyatlarni tanlang — mos keladigan barcha modellar darhol koʻrsatiladi.",
   filters: "Filtrlar", nofilters: "Barcha aqlli minbarlar koʻrsatilgan — toʻliq xususiyatlarni koʻrish uchun birini oching.", results: "{n} ta mos mahsulot", reset: "Hammasini tozalash",
   more: "Yana {n} tasini koʻrsatish", fnone: "Ushbu filtrlarga mos mahsulot topilmadi.", explore: "{c} boʻlimi", c_panels: "Panellar", c_podiums: "Minbarlar", c_acc: "Aksessuarlar",
   yes: "Bor", no: "Yoʻq", f_size: "Ekran", f_line: "Liniya", f_led: "Displey", f_android: "Android", f_ram: "RAM", f_rom: "Xotira",
@@ -718,6 +734,24 @@ const FINDER = {
     { id: "cover", g: p => /m²/.test(firstStat(p)) ? firstStat(p) : "", sort: numSort }
   ], tags: p => (p.S || []).slice(0, 2).map(s => s[0]) }
 };
+// ---- AI assistant ----
+// Compact product list for the AI (copied into api/_catalog.js by tools/build-catalog.py).
+const AI_FACTS = [["LED Type", "LED"], ["Android Version", "Android"], ["RAM", "RAM"], ["ROM", "ROM"], ["Camera & Array Mic", "Camera"], ["EDLA", "EDLA"], ["Touch Speed", "Touch"], ["Wi-Fi", "WiFi"], ["Audio", "Audio"], ["Air Gap (Glass ↔ OC)", "Bonding"]];
+const aiShort = v => v.replace(/Google EDLA Certified/, "yes").replace(/Android /, "").replace(/, \d+ array mic built-in.*$/, "+mic").replace(/ built-in/, "");
+window.__ahaCatalog = () => {
+  const S = { panel: [], podium: [], acc: [], part: [], evc: [], pur: [] }, summary = [];
+  series.forEach(s => {
+    const ms = s.models, facts = AI_FACTS.map(([k, n]) => [n, ms.map(x => aiShort(val(x.F, k)))]);
+    const common = facts.filter(([k, v]) => v[0] && v.every(z => z === v[0])).map(([k, v]) => `${k} ${v[0]}`);
+    const diff = facts.filter(([k, v]) => v.some(z => z !== v[0]));
+    S.panel.push(`${s.line} / ${s.name}: ${common.join(", ")} | ` + ms.map(x => `${x.m} (${x.size}"${diff.length ? " " + diff.map(([k, v]) => v[ms.indexOf(x)]).filter(Boolean).join(" ") : ""})`).join("; "));
+    summary.push(`${s.line} / ${s.name}: sizes ${[...new Set(ms.map(x => x.size))].join("/")}", Android ${[...new Set(ms.map(x => aiShort(val(x.F, "Android Version"))))].join("/")}`);
+  });
+  const other = (k, list) => list.forEach(p => S[k].push(`${p.group ? p.group + " / " : ""}${p.m}: ${p.sub || ""}${(p.S || []).length ? " (" + p.S.map(x => `${x[1]} ${x[0]}`).join(", ") + ")" : ""}`));
+  other("podium", podiums); other("acc", acc); other("part", parts); other("evc", evc); other("pur", pur);
+  const out = {}; Object.keys(S).forEach(k => out[k] = S[k].join("\n"));
+  return { sections: out, panelSummary: summary.join("\n"), names: panelItems().concat(podiums, acc, parts, evc, pur).map(p => p.m) };
+};
 const FS = { cat: "panels", sel: {}, limit: 24 };
 const fOK = (p, skip) => FINDER[FS.cat].facets.every(f => f.id === skip || !(FS.sel[f.id] && FS.sel[f.id].size) || FS.sel[f.id].has(f.g(p)));
 const fLabel = (f, v) => f.yn ? t(v) : f.tr ? TR(v) : v;
@@ -735,19 +769,62 @@ function finderSide() {
     }).join("")}</div></div>`;
   }).join("");
 }
+const fcard = (p, tags) => `<article class="fcard">${stageHTML(p)}<div class="bd"><h3 class="model">${esc(p.m)}</h3>
+    <div class="tags">${tags.filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    <div class="acts">${pdfBtn(p.m)}<button class="btn" data-open="${esc(p.m)}">${t("details")}</button></div></div></article>`;
+const AI = { q: "", reply: "", models: [], busy: false, err: "" };
+function aiTags(p) {
+  if (p.series) return FINDER.panels.tags(p);
+  if (p.cat === "evc") return FINDER.evc.tags(p);
+  if (p.cat === "puritopia") return FINDER.pur.tags(p);
+  return [TR(p.tag)];
+}
+function aiOutHTML() {
+  if (AI.busy) return `<div class="aiout"><p class="aimsg"><span class="aidot"></span>${t("aiWait")}</p></div>`;
+  if (AI.err) return `<div class="aiout"><p class="aimsg">${esc(AI.err)}</p></div>`;
+  if (!AI.reply && !AI.models.length) return "";
+  const pool = panelItems().concat(podiums, acc, parts, evc, pur), items = AI.models.map(m => pool.find(p => p.m === m)).filter(Boolean);
+  return `<div class="aiout"><div class="aireply"><p>${esc(AI.reply).replace(/\n/g, "<br>")}</p><button class="aiclear" data-aiclear>${t("aiClear")}</button></div>
+    ${items.length ? `<div class="fres">${items.map(p => fcard(p, aiTags(p))).join("")}</div>` : ""}<p class="ainote">${t("aiNote")}</p></div>`;
+}
+function aiBoxHTML() {
+  return `<form class="aibox" data-aiform><span class="aiic" aria-hidden="true">✦</span><input data-aiq maxlength="400" value="${esc(AI.q)}" placeholder="${esc(t("aiPh"))}" aria-label="${esc(t("aiPh"))}"><button class="btn red" type="submit" ${AI.busy ? "disabled" : ""}>${t("aiBtn")}</button></form><div id="aibox-out">${aiOutHTML()}</div>`;
+}
+async function askAI(q) {
+  AI.q = q; AI.busy = true; AI.err = ""; AI.reply = ""; AI.models = [];
+  const paint = () => { const o = document.getElementById("aibox-out"); if (o) o.innerHTML = aiOutHTML(); const b = document.querySelector("[data-aiform] button"); if (b) b.disabled = AI.busy; };
+  paint();
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, lang: LANG }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) { AI.reply = d.reply || ""; AI.models = d.models || []; }
+    else AI.err = t(d.error === "not_configured" ? "aiOff" : (r.status === 429 ? "aiBusy" : "aiErr"));
+  } catch (e) { AI.err = t("aiErr"); }
+  AI.busy = false; paint();
+}
+document.addEventListener("submit", e => {
+  const f = e.target.closest && e.target.closest("[data-aiform]"); if (!f) return;
+  e.preventDefault();
+  const q = f.querySelector("[data-aiq]").value.trim();
+  if (q.length > 1 && !AI.busy) { f.querySelector("[data-aiq]").blur(); askAI(q); }
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-aiclear]")) return;
+  Object.assign(AI, { q: "", reply: "", models: [], err: "" });
+  const o = document.getElementById("aibox-out"); if (o) o.innerHTML = ""; const i = document.querySelector("[data-aiq]"); if (i) i.value = "";
+});
 function finderResults() {
   const D = FINDER[FS.cat], hits = D.items().filter(p => fOK(p));
   const chips = D.facets.flatMap(f => [...(FS.sel[f.id] || [])].map(v => `<button data-facet="${f.id}" data-v="${esc(v)}">${esc(fLabel(f, v))} ×</button>`)).join("");
   return `<div class="fhead"><div><b>${t("results", { n: hits.length })}</b></div><div class="fsel">${chips}${chips ? `<button data-freset>${t("reset")}</button>` : ""}</div><button class="btn ftoggle" data-ftoggle>${t("filters")}</button></div>
-  ${hits.length ? `<div class="fres">${hits.slice(0, FS.limit).map(p => `<article class="fcard">${stageHTML(p)}<div class="bd"><h3 class="model">${esc(p.m)}</h3>
-    <div class="tags">${D.tags(p).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
-    <div class="acts">${pdfBtn(p.m)}<button class="btn" data-open="${esc(p.m)}">${t("details")}</button></div></div></article>`).join("")}</div>
+  ${hits.length ? `<div class="fres">${hits.slice(0, FS.limit).map(p => fcard(p, D.tags(p))).join("")}</div>
     ${hits.length > FS.limit ? `<div class="fmore"><button class="btn" data-fmore>${t("more", { n: hits.length - FS.limit })}</button></div>` : ""}`
     : `<div class="empty">${t("fnone")}<br><button class="btn" data-freset>${t("reset")}</button></div>`}`;
 }
 function finderHTML() {
   const cats = [["panels", "c_panels", panelItems().length], ["podiums", "c_podiums", podiums.length], ["acc", "c_acc", acc.length + parts.length], ["evc", "evc", evc.length], ["pur", "puritopia", pur.length]];
   return `<div class="wrap fpage"><div class="pagehead"><div><span class="chipline"><i></i>${t("findChip")}</span><h1>${t("find")}</h1><p class="lead">${t("findLead")}</p></div></div>
+  ${aiBoxHTML()}
   <div class="fcats">${cats.map(([id, k, n]) => `<button class="fcat" data-fcat="${id}" aria-pressed="${FS.cat === id}">${t(k)}<small>${n} ${t("products")}</small></button>`).join("")}</div>
   <div class="finder"><aside class="fside">${finderSide()}</aside><div id="fresults">${finderResults()}</div></div></div>`;
 }
