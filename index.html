@@ -244,9 +244,9 @@ body{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:700px){.qcard{padding:16px;border-radius:18px}.qpage .chipline,.qpage .lead{display:none}}
 
 /* AI box */
-.aibox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;margin:4px 0 14px;box-shadow:0 8px 26px rgba(227,38,47,.08)}
+.aibox{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 8px;margin:4px 0 14px;box-shadow:0 8px 26px rgba(227,38,47,.08)}
 .aibox:focus-within{border-color:var(--red)}
-.aiic{color:var(--red);font-size:18px;line-height:1}
+.aibadge{flex:none;display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#e3262f,#ff6a3d);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.04em;padding:6px 10px;border-radius:999px;line-height:1}
 .aibox input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15.5px;background:none;color:var(--ink);padding:8px 0}
 .aibox .btn{flex:none;padding:10px 20px}
 .aiout{margin:-4px 0 18px}
@@ -788,7 +788,7 @@ function aiOutHTML() {
     ${items.length ? `<div class="fres">${items.map(p => fcard(p, aiTags(p))).join("")}</div>` : ""}<p class="ainote">${t("aiNote")}</p></div>`;
 }
 function aiBoxHTML() {
-  return `<form class="aibox" data-aiform><span class="aiic" aria-hidden="true">✦</span><input data-aiq maxlength="400" value="${esc(AI.q)}" placeholder="${esc(t("aiPh"))}" aria-label="${esc(t("aiPh"))}"><button class="btn red" type="submit" ${AI.busy ? "disabled" : ""}>${t("aiBtn")}</button></form><div id="aibox-out">${aiOutHTML()}</div>`;
+  return `<form class="aibox" data-aiform><span class="aibadge">✦ AI</span><input data-aiq maxlength="400" value="${esc(AI.q)}" placeholder="${esc(t("aiPh"))}" aria-label="${esc(t("aiPh"))}"><button class="btn red" type="submit" ${AI.busy ? "disabled" : ""}>${t("aiBtn")}</button></form><div id="aibox-out">${aiOutHTML()}</div>`;
 }
 async function askAI(q) {
   AI.q = q; AI.busy = true; AI.err = ""; AI.reply = ""; AI.models = [];
