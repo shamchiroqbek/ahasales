@@ -249,6 +249,11 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .aibadge{flex:none;display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#e3262f,#ff6a3d);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.04em;padding:6px 10px;border-radius:999px;line-height:1}
 .aibox input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15.5px;background:none;color:var(--ink);padding:8px 0}
 .aibox .btn{flex:none;padding:10px 20px}
+.aimic{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.aimic:hover{border-color:var(--red);color:var(--red)}
+.aimic[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;animation:micp 1.2s infinite}
+.aimic:disabled{opacity:.45;cursor:default}
+@keyframes micp{0%{box-shadow:0 0 0 0 rgba(227,38,47,.45)}100%{box-shadow:0 0 0 12px rgba(227,38,47,0)}}
 .aiout{margin:-4px 0 18px}
 .aireply{display:flex;gap:12px;align-items:flex-start;background:#fff6f6;border:1px solid #ffd9db;border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .aireply p{margin:0;flex:1;font-size:15px;line-height:1.5}
@@ -291,7 +296,7 @@ const t = (k, o) => { let v = (UI[LANG] && UI[LANG][k]) || UI.en[k] || k; if (o)
 const TR = s => (LANG !== "en" && DT[LANG] && DT[LANG][s]) || s;
 const A = () => ABOUT[LANG] || ABOUT.en;
 Object.assign(UI.en, {
-  quote: "Quote", find: "Find product", aiPh: "Ask AI, e.g. 75-inch Android panel for classrooms", aiBtn: "Ask", aiWait: "Thinking…", aiErr: "The AI is not available right now. Try again in a minute.", aiBusy: "Too many questions right now. Wait a minute and try again.", aiOff: "The AI assistant is not set up yet.", aiNote: "AI can make mistakes. Check the spec sheet.", aiClear: "Clear", findChip: "Product finder", findLead: "Choose the specs you need and see every matching model instantly.",
+  quote: "Quote", find: "Find product", aiPh: "Ask AI, e.g. 75-inch Android panel for classrooms", aiBtn: "Ask", aiWait: "Thinking…", aiErr: "The AI is not available right now. Try again in a minute.", aiBusy: "Too many questions right now. Wait a minute and try again.", aiOff: "The AI assistant is not set up yet.", aiNote: "AI can make mistakes. Check the spec sheet.", aiClear: "Clear", micStart: "Speak", micListen: "Listening… tap ■ to stop", micWorking: "Turning speech into text…", micErr: "Couldn't catch that. Try again or type.", micDenied: "Microphone access is blocked. Allow it in your browser or Telegram settings.", findChip: "Product finder", findLead: "Choose the specs you need and see every matching model instantly.",
   filters: "Filters", nofilters: "All smart podiums are shown — open one to compare full specs.", results: "{n} matching products", reset: "Clear all",
   more: "Show {n} more", fnone: "No product matches all these filters.", explore: "Explore {c}", c_panels: "Interactive panels", c_podiums: "Smart podiums", c_acc: "Accessories & parts",
   yes: "Yes", no: "No", f_size: "Screen size", f_line: "Product line", f_led: "Display type", f_android: "Android version", f_ram: "RAM", f_rom: "Storage",
@@ -305,7 +310,7 @@ Object.assign(UI.en, {
   s5k: "Made in Uzbekistan", s5h: "Korean technology, built in Fergana", s5p: "Our Fergana factory brings AHA products closer to customers across Central Asia."
 });
 Object.assign(UI.ko, {
-  quote: "견적", find: "제품 찾기", aiPh: "AI에게 물어보기, 예: 교실용 75인치 안드로이드 전자칠판", aiBtn: "질문", aiWait: "생각 중…", aiErr: "지금은 AI를 사용할 수 없습니다. 잠시 후 다시 시도하세요.", aiBusy: "질문이 너무 많습니다. 1분 후 다시 시도하세요.", aiOff: "AI 도우미가 아직 설정되지 않았습니다.", aiNote: "AI는 실수할 수 있습니다. 사양서를 확인하세요.", aiClear: "지우기", findChip: "제품 검색", findLead: "필요한 사양을 선택하면 조건에 맞는 모델을 바로 보여드립니다.",
+  quote: "견적", find: "제품 찾기", aiPh: "AI에게 물어보기, 예: 교실용 75인치 안드로이드 전자칠판", aiBtn: "질문", aiWait: "생각 중…", aiErr: "지금은 AI를 사용할 수 없습니다. 잠시 후 다시 시도하세요.", aiBusy: "질문이 너무 많습니다. 1분 후 다시 시도하세요.", aiOff: "AI 도우미가 아직 설정되지 않았습니다.", aiNote: "AI는 실수할 수 있습니다. 사양서를 확인하세요.", aiClear: "지우기", micStart: "말하기", micListen: "듣는 중… ■를 눌러 종료", micWorking: "음성을 텍스트로 바꾸는 중…", micErr: "잘 들리지 않았습니다. 다시 말하거나 입력하세요.", micDenied: "마이크 사용이 차단되었습니다. 브라우저나 텔레그램 설정에서 허용하세요.", findChip: "제품 검색", findLead: "필요한 사양을 선택하면 조건에 맞는 모델을 바로 보여드립니다.",
   filters: "필터", nofilters: "모든 스마트 교탁이 표시됩니다. 제품을 열어 전체 사양을 비교해 보세요.", results: "조건에 맞는 제품 {n}개", reset: "모두 지우기",
   more: "{n}개 더 보기", fnone: "모든 조건에 맞는 제품이 없습니다.", explore: "{c} 보기", c_panels: "전자칠판", c_podiums: "스마트 교탁", c_acc: "액세서리·부품",
   yes: "있음", no: "없음", f_size: "화면 크기", f_line: "제품 라인", f_led: "디스플레이 종류", f_android: "안드로이드 버전", f_ram: "RAM", f_rom: "저장 용량",
@@ -319,7 +324,7 @@ Object.assign(UI.ko, {
   s5k: "우즈베키스탄 생산", s5h: "한국 기술, 페르가나에서 생산", s5p: "페르가나 공장이 중앙아시아 고객에게 AHA 제품을 더 가까이 전합니다."
 });
 Object.assign(UI.uz, {
-  quote: "Narx", find: "Mahsulot", aiPh: "AIdan soʻrang, masalan: sinf uchun 75 dyuymli Android panel", aiBtn: "Soʻrash", aiWait: "Oʻylanmoqda…", aiErr: "Hozir AI ishlamayapti. Bir daqiqadan soʻng urinib koʻring.", aiBusy: "Savollar juda koʻp. Bir daqiqa kuting.", aiOff: "AI yordamchi hali sozlanmagan.", aiNote: "AI xato qilishi mumkin. Texnik varaqni tekshiring.", aiClear: "Tozalash", findChip: "Mahsulot qidiruvi", findLead: "Kerakli xususiyatlarni tanlang — mos keladigan barcha modellar darhol koʻrsatiladi.",
+  quote: "Narx", find: "Mahsulot", aiPh: "AIdan soʻrang, masalan: sinf uchun 75 dyuymli Android panel", aiBtn: "Soʻrash", aiWait: "Oʻylanmoqda…", aiErr: "Hozir AI ishlamayapti. Bir daqiqadan soʻng urinib koʻring.", aiBusy: "Savollar juda koʻp. Bir daqiqa kuting.", aiOff: "AI yordamchi hali sozlanmagan.", aiNote: "AI xato qilishi mumkin. Texnik varaqni tekshiring.", aiClear: "Tozalash", micStart: "Gapirish", micListen: "Tinglanmoqda… toʻxtatish uchun ■ ni bosing", micWorking: "Ovoz matnga aylantirilmoqda…", micErr: "Eshitilmadi. Qayta gapiring yoki yozing.", micDenied: "Mikrofon bloklangan. Brauzer yoki Telegram sozlamalarida ruxsat bering.", findChip: "Mahsulot qidiruvi", findLead: "Kerakli xususiyatlarni tanlang — mos keladigan barcha modellar darhol koʻrsatiladi.",
   filters: "Filtrlar", nofilters: "Barcha aqlli minbarlar koʻrsatilgan — toʻliq xususiyatlarni koʻrish uchun birini oching.", results: "{n} ta mos mahsulot", reset: "Hammasini tozalash",
   more: "Yana {n} tasini koʻrsatish", fnone: "Ushbu filtrlarga mos mahsulot topilmadi.", explore: "{c} boʻlimi", c_panels: "Panellar", c_podiums: "Minbarlar", c_acc: "Aksessuarlar",
   yes: "Bor", no: "Yoʻq", f_size: "Ekran", f_line: "Liniya", f_led: "Displey", f_android: "Android", f_ram: "RAM", f_rom: "Xotira",
@@ -772,7 +777,8 @@ function finderSide() {
 const fcard = (p, tags) => `<article class="fcard">${stageHTML(p)}<div class="bd"><h3 class="model">${esc(p.m)}</h3>
     <div class="tags">${tags.filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
     <div class="acts">${pdfBtn(p.m)}<button class="btn" data-open="${esc(p.m)}">${t("details")}</button></div></div></article>`;
-const AI = { q: "", reply: "", models: [], busy: false, err: "" };
+const AI = { q: "", reply: "", models: [], busy: false, err: "", rec: false, stt: false };
+const MIC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 function aiTags(p) {
   if (p.series) return FINDER.panels.tags(p);
   if (p.cat === "evc") return FINDER.evc.tags(p);
@@ -780,6 +786,8 @@ function aiTags(p) {
   return [TR(p.tag)];
 }
 function aiOutHTML() {
+  if (AI.rec) return `<div class="aiout"><p class="aimsg"><span class="aidot"></span>${t("micListen")}</p></div>`;
+  if (AI.stt) return `<div class="aiout"><p class="aimsg"><span class="aidot"></span>${t("micWorking")}</p></div>`;
   if (AI.busy) return `<div class="aiout"><p class="aimsg"><span class="aidot"></span>${t("aiWait")}</p></div>`;
   if (AI.err) return `<div class="aiout"><p class="aimsg">${esc(AI.err)}</p></div>`;
   if (!AI.reply && !AI.models.length) return "";
@@ -788,11 +796,51 @@ function aiOutHTML() {
     ${items.length ? `<div class="fres">${items.map(p => fcard(p, aiTags(p))).join("")}</div>` : ""}<p class="ainote">${t("aiNote")}</p></div>`;
 }
 function aiBoxHTML() {
-  return `<form class="aibox" data-aiform><span class="aibadge">✦ AI</span><input data-aiq maxlength="400" value="${esc(AI.q)}" placeholder="${esc(t("aiPh"))}" aria-label="${esc(t("aiPh"))}"><button class="btn red" type="submit" ${AI.busy ? "disabled" : ""}>${t("aiBtn")}</button></form><div id="aibox-out">${aiOutHTML()}</div>`;
+  return `<form class="aibox" data-aiform><span class="aibadge">✦ AI</span><input data-aiq maxlength="400" value="${esc(AI.q)}" placeholder="${esc(t("aiPh"))}" aria-label="${esc(t("aiPh"))}">${MIC_OK ? `<button type="button" class="aimic" data-aimic aria-pressed="${AI.rec}" aria-label="${esc(t("micStart"))}" title="${esc(t("micStart"))}">${AI.rec ? MIC_STOP : MIC_SVG}</button>` : ""}<button class="btn red" type="submit" ${AI.busy ? "disabled" : ""}>${t("aiBtn")}</button></form><div id="aibox-out">${aiOutHTML()}</div>`;
 }
+const MIC_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const MIC_STOP = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>';
+const aiPaint = () => {
+  const o = document.getElementById("aibox-out"); if (o) o.innerHTML = aiOutHTML();
+  const b = document.querySelector("[data-aiform] button[type=submit]"); if (b) b.disabled = AI.busy || AI.stt;
+  const m = document.querySelector("[data-aimic]"); if (m) { m.setAttribute("aria-pressed", AI.rec); m.innerHTML = AI.rec ? MIC_STOP : MIC_SVG; m.disabled = AI.stt || AI.busy; }
+};
+let micRec = null, micTimer = null;
+async function micStart() {
+  AI.err = ""; AI.reply = ""; AI.models = [];
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { AI.err = t("micDenied"); aiPaint(); return; }
+  const type = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || "";
+  const chunks = []; micRec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+  micRec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  micRec.onstop = async () => {
+    stream.getTracks().forEach(tr => tr.stop()); clearTimeout(micTimer);
+    AI.rec = false; AI.stt = true; aiPaint();
+    const blob = new Blob(chunks, { type: micRec.mimeType || type || "audio/webm" });
+    try {
+      if (blob.size < 1500) throw new Error("short");
+      const b64 = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1]); f.onerror = no; f.readAsDataURL(blob); });
+      const r = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ audio: b64, type: blob.type }) });
+      const d = await r.json().catch(() => ({}));
+      AI.stt = false;
+      if (r.ok && d.text && d.text.length > 1) { const i = document.querySelector("[data-aiq]"); if (i) i.value = d.text; askAI(d.text); return; }
+      AI.err = t(d.error === "not_configured" ? "aiOff" : (r.status === 429 ? "aiBusy" : "micErr"));
+    } catch (e) { AI.stt = false; AI.err = t("micErr"); }
+    aiPaint();
+  };
+  micRec.start(); AI.rec = true; aiPaint();
+  micTimer = setTimeout(() => micRec && micRec.state === "recording" && micRec.stop(), 15000);
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-aimic]")) return;
+  e.preventDefault();
+  if (AI.rec && micRec && micRec.state === "recording") micRec.stop();
+  else if (!AI.stt && !AI.busy) micStart();
+});
 async function askAI(q) {
   AI.q = q; AI.busy = true; AI.err = ""; AI.reply = ""; AI.models = [];
-  const paint = () => { const o = document.getElementById("aibox-out"); if (o) o.innerHTML = aiOutHTML(); const b = document.querySelector("[data-aiform] button"); if (b) b.disabled = AI.busy; };
+  const paint = aiPaint;
   paint();
   try {
     const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, lang: LANG }) });
