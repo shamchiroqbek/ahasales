@@ -6,7 +6,7 @@ const LANG_NAME = { en: "English", ko: "Korean", uz: "Uzbek (Latin script)" };
 const SECTION_TITLE = {
   panel: "Interactive flat panel displays (IFPD), by line / series. Format: series facts | model (size + differing specs)",
   podium: "Smart podiums", acc: "Accessories (cameras, mics, OPS PCs, stands, kiosks…)", part: "Podium parts",
-  evc: "EV chargers and energy storage (EVC)", pur: "Healthcare / Puritopia (air sterilizers, purifiers, oxygen concentrator)"
+  evc: "Energy solution: EV chargers and energy storage", pur: "Healthcare / Puritopia (air sterilizers, purifiers, oxygen concentrator)"
 };
 // Pick only the catalogue sections the question is about, to stay inside Groq's free token limit.
 const ROUTES = {
@@ -14,7 +14,7 @@ const ROUTES = {
   podium: /podium|lectern|교탁|minbar|трибун|кафедр/i,
   acc: /camera|mic|ops|pc\b|stand|mount|kiosk|signage|tablet|accessor|카메라|마이크|스탠드|kamera|stend|камер|микроф|стенд|киоск/i,
   part: /part|control pad|amplifier|distributor|gooseneck|document camera|부품|qism|детал/i,
-  evc: /charg|ev\b|evc|kw\b|ccs|gb\/t|chademo|battery|storage|ess|충전|배터리|zaryad|quvvat|заряд|аккум|накоп/i,
+  evc: /charg|ev\b|evc|energy|에너지|energiya|энерг|kw\b|ccs|gb\/t|chademo|battery|storage|ess|충전|배터리|zaryad|quvvat|заряд|аккум|накоп/i,
   pur: /air|purif|steril|hepa|oxygen|virus|bacteria|clean|공기|청정|살균|산소|havo|kislorod|воздух|очист|стерил|кислород/i
 };
 

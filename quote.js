@@ -71,7 +71,7 @@ function initQuote(ctx) {
       inv: "Faktura tayyor", invLead: "PDFni yuklab olish uchun tugmani bosing.", dl: "PDF yuklab olish", back: "Yangi hisob", making: "PDF tayyorlanmoqda…" }
   };
   const q = k => (L[getLang()] || L.en)[k] ?? L.en[k];
-  const catName = { en: { edutech: "Edutech", evc: "EVC", puritopia: "Healthcare" }, ko: { edutech: "Edutech", evc: "EVC", puritopia: "헬스케어" }, uz: { edutech: "Edutech", evc: "EVC", puritopia: "Puritopia" } };
+  const catName = { en: { edutech: "Edutech", evc: "Energy solution", puritopia: "Healthcare" }, ko: { edutech: "Edutech", evc: "에너지 솔루션", puritopia: "헬스케어" }, uz: { edutech: "Edutech", evc: "Energetika", puritopia: "Puritopia" } };
 
   // ---------- state ----------
   const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
@@ -280,7 +280,7 @@ function initQuote(ctx) {
     s.onload = () => ok(window.PDFLib); s.onerror = no; document.head.appendChild(s);
   }));
   const dmy = d => d ? d.split("-").reverse().join(".") : "";
-  const CAT_EN = { edutech: "Edutech", evc: "EVC", puritopia: "Healthcare" };
+  const CAT_EN = { edutech: "Edutech", evc: "Energy solution", puritopia: "Healthcare" };
 
   // Fills the company template (pdf/proposal-template.pdf, 794 × 1123 pt) by writing each value into its box.
   async function makePdf(v, btn) {

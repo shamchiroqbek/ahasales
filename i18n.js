@@ -3,7 +3,7 @@ const LANGS = { en: "EN", ko: "한국어", uz: "Oʻzbek" };
 
 const UI = {
   en: {
-    about: "About", edutech: "Edutech", evc: "EVC", puritopia: "Healthcare",
+    about: "About", edutech: "Edutech", evc: "Energy solution", puritopia: "Healthcare",
     search: "Search all products, e.g. A200, 86, air sterilizer",
     products: "products", product: "products", models: "models", series: "series",
     dl: "Download PDF", soon: "PDF coming soon", details: "Details", allspecs: "All specs",
@@ -18,7 +18,7 @@ const UI = {
     phone: "Phone", email: "Email"
   },
   ko: {
-    about: "회사소개", edutech: "에듀테크", evc: "EVC", puritopia: "헬스케어",
+    about: "회사소개", edutech: "에듀테크", evc: "에너지 솔루션", puritopia: "헬스케어",
     search: "전체 제품 검색 (예: A200, 86, 공기살균기)",
     products: "개 제품", product: "개 제품", models: "개 모델", series: "개 시리즈",
     dl: "PDF 다운로드", soon: "PDF 준비 중", details: "상세보기", allspecs: "전체 사양",
@@ -33,7 +33,7 @@ const UI = {
     phone: "전화", email: "이메일"
   },
   uz: {
-    about: "Biz haqimizda", edutech: "Edutech", evc: "EVC", puritopia: "Puritopia",
+    about: "Biz haqimizda", edutech: "Edutech", evc: "Energetika", puritopia: "Puritopia",
     search: "Barcha mahsulotlarni qidirish, masalan A200, 86, havo sterilizatori",
     products: "ta mahsulot", product: "ta mahsulot", models: "ta model", series: "ta seriya",
     dl: "PDF yuklab olish", soon: "PDF tez orada", details: "Batafsil", allspecs: "Barcha xususiyatlar",

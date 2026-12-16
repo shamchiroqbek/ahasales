@@ -203,7 +203,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
   .tabs{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px}
   .tabs::-webkit-scrollbar{display:none}
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;overflow:visible}
-  .tab{padding:7px 4px;font-size:13.5px;text-align:center;white-space:nowrap;border-radius:12px;overflow:hidden;text-overflow:ellipsis;min-height:36px}
+  .tab{padding:7px 3px;font-size:13px;text-align:center;white-space:nowrap;border-radius:12px;overflow:hidden;text-overflow:ellipsis;min-height:36px;letter-spacing:-.01em}
+  .tab small{display:none}
   .fpage .pagehead{padding:14px 0 4px}.fpage .chipline,.fpage .lead{display:none}.fpage h1{font-size:26px;margin:0}
   .fcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:8px -16px 10px;padding:0 16px}
   .fcats::-webkit-scrollbar,.fgroup .chips::-webkit-scrollbar{display:none}
@@ -303,7 +304,7 @@ Object.assign(UI.en, {
   f_cam: "Built-in camera & mic", f_bond: "Glass bonding", f_wifi: "Wi-Fi", f_touch: "Touch response", f_edla: "Google EDLA certified", f_audio: "Speakers",
   f_type: "Product type", f_power: "Output", f_cover: "Coverage area",
   s0k: "Interactive flat panels", s0h: "4K classroom displays, 65 to 110 inches", s0p: "Google EDLA certified panels with 8K cameras and QLED options — five lines, from Premium to Specialized.",
-  s1k: "EVC", s1h: "Fast chargers built for growing networks", s1p: "Rabbit & Turtle DC and AC chargers, from slim wall boxes to high-power dispensers.",
+  s1k: "Energy solution", s1h: "Fast chargers built for growing networks", s1p: "Rabbit & Turtle DC and AC chargers, from slim wall boxes to high-power dispensers.",
   s2k: "Edutech", s2h: "Smart podiums for the modern classroom", s2p: "Podiums with dual touch pen displays, wireless mics and built-in sound that put the whole classroom at the teacher's fingertips.",
   s3k: "Healthcare · Puritopia", s3h: "Clean, sterilized air for every space", s3p: "Plasma air sterilizers with 99.9% sterilization for spaces from 33 to 496 m².",
   s4k: "Smart AC charging", s4h: "Slim wall chargers for homes and workplaces", s4p: "7 kW and 11 kW AC chargers with OCPP 1.6 and RFID, for wall or stand mounting.",
@@ -317,7 +318,7 @@ Object.assign(UI.ko, {
   f_cam: "카메라·마이크 내장", f_bond: "글라스 본딩", f_wifi: "Wi-Fi", f_touch: "터치 응답 속도", f_edla: "Google EDLA 인증", f_audio: "스피커",
   f_type: "제품 종류", f_power: "출력", f_cover: "적용 면적",
   s0k: "전자칠판", s0h: "65~110인치 4K 교실용 디스플레이", s0p: "8K 카메라와 QLED 옵션을 갖춘 Google EDLA 인증 전자칠판 — 프리미엄부터 스페셜라이즈드까지 5개 라인.",
-  s1k: "EVC", s1h: "성장하는 충전 네트워크를 위한 급속충전기", s1p: "슬림한 벽부형부터 고출력 디스펜서까지, Rabbit & Turtle DC·AC 충전기.",
+  s1k: "에너지 솔루션", s1h: "성장하는 충전 네트워크를 위한 급속충전기", s1p: "슬림한 벽부형부터 고출력 디스펜서까지, Rabbit & Turtle DC·AC 충전기.",
   s2k: "에듀테크", s2h: "미래형 교실을 위한 스마트 교탁", s2p: "듀얼 터치 펜 디스플레이·무선 마이크·음향 시스템을 하나로 담아 교실 전체를 손끝으로 다루는 스마트 교탁.",
   s3k: "헬스케어 · 퓨리토피아", s3h: "모든 공간에 깨끗하고 살균된 공기", s3p: "33~496m² 공간용, 살균율 99.9% 플라즈마 공기살균기.",
   s4k: "스마트 완속충전", s4h: "가정과 사업장을 위한 슬림 벽부형 충전기", s4p: "OCPP 1.6·RFID 지원 7kW·11kW 완속충전기, 벽부형·스탠드형 설치 가능.",
@@ -331,7 +332,7 @@ Object.assign(UI.uz, {
   f_cam: "Kamera", f_bond: "Shisha", f_wifi: "Wi-Fi", f_touch: "Sensor", f_edla: "EDLA", f_audio: "Karnaylar",
   f_type: "Turi", f_power: "Quvvat", f_cover: "Maydon",
   s0k: "Interaktiv panellar", s0h: "65–110 dyuymli 4K sinf displeylari", s0p: "8K kamera va QLED variantlari bilan Google EDLA sertifikatli panellar — Premiumdan Specializedgacha beshta liniya.",
-  s1k: "EVC", s1h: "Oʻsib borayotgan tarmoqlar uchun tezkor quvvatlagichlar", s1p: "Rabbit & Turtle DC va AC quvvatlagichlari — ixcham devor qurilmalaridan yuqori quvvatli dispenserlargacha.",
+  s1k: "Energetika", s1h: "Oʻsib borayotgan tarmoqlar uchun tezkor quvvatlagichlar", s1p: "Rabbit & Turtle DC va AC quvvatlagichlari — ixcham devor qurilmalaridan yuqori quvvatli dispenserlargacha.",
   s2k: "Edutech", s2h: "Zamonaviy sinf uchun aqlli minbarlar", s2p: "Ikki sensorli qalam displeyi, simsiz mikrofon va ichki ovoz tizimiga ega, butun sinfni oʻqituvchi qoʻliga beradigan minbarlar.",
   s3k: "Puritopia", s3h: "Har bir makon uchun toza, sterillangan havo", s3p: "33–496 m² maydonlar uchun 99,9% sterillovchi plazma havo sterilizatorlari.",
   s4k: "Aqlli AC quvvatlash", s4h: "Uy va ish joylari uchun ixcham devor quvvatlagichlari", s4p: "OCPP 1.6 va RFID bilan 7 kW va 11 kW AC quvvatlagichlar, devorga yoki stendga oʻrnatiladi.",
@@ -637,7 +638,7 @@ function aboutHTML() {
     <div class="three">
       <div class="box"><div class="ic">${IC.edu}</div><h3>EdTech</h3>${li(a.b1)}<button class="btn" data-cat="edutech">${a.view.replace("{n}", c.edutech)}</button></div>
       <div class="box"><div class="ic">${IC.air}</div><h3>${a.b2h}</h3>${li(a.b2)}<button class="btn" data-cat="puritopia">${a.view.replace("{n}", c.puritopia)}</button></div>
-      <div class="box"><div class="ic">${IC.ev}</div><h3>EVC</h3>${li(a.b3)}<button class="btn" data-cat="evc">${a.view.replace("{n}", c.evc)}</button></div>
+      <div class="box"><div class="ic">${IC.ev}</div><h3>${t("evc")}</h3>${li(a.b3)}<button class="btn" data-cat="evc">${a.view.replace("{n}", c.evc)}</button></div>
     </div>
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap split">
