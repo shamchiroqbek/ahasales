@@ -62,7 +62,7 @@ const EDUTECH = [
   };
   // Entry 1: index 8 = air gap
   E.push({ name: "Entry 1", code: "PentaE1", F: base({ram:"4 GB",rom:"32 GB",gap:"Air Gap",audio:"2 x 20W",conn:PRO15}),
-    models: mk("PentaE1", [["B0",{}],["B2",R("8 GB","128 GB")],["B4",{3:"16 GB",4:"256 GB"}]], "b57c", "5884", {8:"Zero Gap (<1mm), AG + AF"}) });
+    models: mk("PentaE1", [["B0",{}],["B2",R("8 GB","128 GB")],["B4",{3:"16 GB",4:"256 GB",7:"NTSC 70%"}]], "b57c", "5884", {8:"Zero Gap (<1mm), AG + AF"}) });
   // Entry 2: no brightness, no camera
   const e2 = base({ram:"4 GB",rom:"32 GB",gap:"Air Gap",audio:"2 x 20W",conn:"HDMI out, Front USB-C (Data Only), Rear USB-C (DP Alt Mode+ PD15W)"}).filter(r => r[0] !== "Brightness" && r[0] !== "Camera & Array Mic");
   E.push({ name: "Entry 2", code: "PentaE2", F: e2,
