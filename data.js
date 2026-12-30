@@ -74,10 +74,10 @@ const EDUTECH = [
   // V100 lines: no EDLA, 86/75/65 only
   const v1 = base({ram:"4 GB",rom:"32 GB",bright:"350 cd/m²",gap:"Zero Gap (<1mm), AG spray type",audio:"2 x 20W",conn:"Front USB-C (Data Only)"}).filter(r => r[0] !== "EDLA");
   E.push({ name: "Entry V100-1", code: "PentaE4", F: v1, models: [
-    ["PentaE4-L86B0",0,"b57c"],["PentaE4-L75B0",0,"b57c"],["PentaE4-L65B0",0,"5884"],["PentaE4-L86B2",{2:"8 GB",3:"128 GB"},"b57c"],["PentaE4-L75B2",{2:"8 GB",3:"128 GB"},"b57c"],["PentaE4-L65B2",{2:"8 GB",3:"128 GB"},"5884"]] });
+    ["PentaE4-L86B0",0,"b57c"],["PentaE4-L75B0",0,"b57c"],["PentaE4-L65B0",0,"5884"],["PentaE4-L86B2",{1:"Android 14",2:"8 GB",3:"128 GB"},"b57c"],["PentaE4-L75B2",{1:"Android 14",2:"8 GB",3:"128 GB"},"b57c"],["PentaE4-L65B2",{1:"Android 14",2:"8 GB",3:"128 GB"},"5884"]] });
   const v2 = v1.filter(r => r[0] !== "Camera & Array Mic").map(r => r[0] === "Audio" ? ["Audio","2 x 15W"] : r);
   E.push({ name: "Entry V100-2", code: "PentaE5", F: v2, models: [
-    ["PentaE5-L86A0",0,"1713"],["PentaE5-L75A0",0,"1713"],["PentaE5-L65A0",0,"1713"],["PentaE5-L86A2",{2:"8 GB",3:"128 GB"},"1713"],["PentaE5-L75A2",{2:"8 GB",3:"128 GB"},"1713"],["PentaE5-L65A2",{2:"8 GB",3:"128 GB"},"1713"]] });
+    ["PentaE5-L86A0",{1:"Android 14"},"1713"],["PentaE5-L75A0",{1:"Android 14"},"1713"],["PentaE5-L65A0",{1:"Android 14"},"1713"],["PentaE5-L86A2",{2:"8 GB",3:"128 GB"},"1713"],["PentaE5-L75A2",{2:"8 GB",3:"128 GB"},"1713"],["PentaE5-L65A2",{2:"8 GB",3:"128 GB"},"1713"]] });
 })();
 
 
