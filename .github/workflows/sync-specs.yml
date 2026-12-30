@@ -39,10 +39,9 @@ jobs:
 
       - name: Refresh the AI assistant's product list
         run: |
-          pip install --quiet playwright==1.49.1
           python3 -m http.server 8767 >/dev/null 2>&1 &
           sleep 1
-          python3 tools/build-catalog.py
+          node tools/specs/catalog.mjs
 
       - name: Commit (Vercel deploys the website and mini app from this)
         run: |
