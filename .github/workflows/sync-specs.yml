@@ -1,0 +1,70 @@
+# Google Sheet → website, Telegram mini app, PDFs, Google Drive.
+# Started by "AHA Sync → Publish changes" in the master sheet (repository_dispatch), or by hand from the Actions tab.
+# Secrets (repo Settings → Secrets and variables → Actions):
+#   SHEET_URL     the Apps Script web app URL (…/exec), without ?key
+#   SYNC_SECRET   same value as the SYNC_SECRET script property
+name: Sync specs from Google Sheet
+
+on:
+  repository_dispatch:
+    types: [specs-updated]
+  workflow_dispatch:
+    inputs:
+      models: { description: "Also rebuild these models (comma separated)", required: false }
+      all: { description: "Rebuild every PDF (1 = yes)", required: false }
+
+concurrency: { group: sync-specs, cancel-in-progress: false }
+permissions: { contents: write }
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Install tools
+        working-directory: tools/specs
+        run: npm ci --no-audit --no-fund
+
+      - name: Read sheet, write specs.js, build changed PDFs
+        env:
+          SHEET_URL: ${{ secrets.SHEET_URL }}?key=${{ secrets.SYNC_SECRET }}
+          MODELS: ${{ github.event.client_payload.models || inputs.models }}
+          ALL: ${{ github.event.client_payload.all || inputs.all }}
+        run: node tools/specs/sync.mjs
+
+      - name: Refresh the AI assistant's product list
+        run: |
+          pip install --quiet playwright==1.49.1
+          python3 -m http.server 8767 >/dev/null 2>&1 &
+          sleep 1
+          python3 tools/build-catalog.py
+
+      - name: Commit (Vercel deploys the website and mini app from this)
+        run: |
+          git config user.name "AHA Sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add specs.js specs.json pdf catalog api/_catalog.js
+          if git diff --cached --quiet; then echo "No file changes"; else
+            git commit -m "Sync specs from Google Sheet${{ github.event.client_payload.by && format(' ({0})', github.event.client_payload.by) || '' }}"
+            git push
+          fi
+
+      - name: Update Google Drive PDFs and send the Telegram message
+        env:
+          HOOK: ${{ secrets.SHEET_URL }}
+          KEY: ${{ secrets.SYNC_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node tools/specs/notify.mjs
+
+      - name: Tell me if something failed
+        if: failure()
+        env:
+          HOOK: ${{ secrets.SHEET_URL }}
+          KEY: ${{ secrets.SYNC_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node tools/specs/notify.mjs --failed

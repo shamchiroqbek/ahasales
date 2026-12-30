@@ -283,6 +283,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Product details"><div class="sheet" id="sheet"></div></div>
 
 <script src="data.js"></script>
+<script src="specs.js"></script>
 <script src="pdfs.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_data.js"></script>
@@ -352,10 +353,12 @@ const pdfBtn = m => PDF[m]
 const applyDiff = (F, d) => F.map((r, i) => d && i in d ? (d[i] === null ? null : [r[0], d[i]]) : r).filter(Boolean);
 const sizeOf = m => +(m.match(/[A-Z](\d{2,3})[AB](\d|$)/) || [0, 0])[1];
 const val = (F, k) => (F.find(r => r[0] === k) || [])[1] || "";
+// Specs from the master Google Sheet (specs.js, written by tools/specs/sync.mjs) win over data.js.
+const sheetRows = r => r.F.map(x => [x[0], x[1]]);
 const series = [];
 EDUTECH.forEach(L => L.series.forEach(s => {
   const models = s.models.map(([m, d, h]) => {
-    const size = sizeOf(m); const F = applyDiff(s.F, d || {}).concat(physRows(s.code, s.phys, size));
+    const size = sizeOf(m); const F = (window.SPECS && SPECS[m]) ? sheetRows(SPECS[m]) : applyDiff(s.F, d || {}).concat(physRows(s.code, s.phys, size));
     return { m, F, h, size, panel: true, cfg: val(F, "RAM") ? `${val(F, "RAM").replace(" GB", "")}/${val(F, "ROM")}` : "OS-free", sub: "", inch: true };
   });
   series.push({ line: L.line, name: s.name, code: s.code, models });

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Spec-sheet template: a copy of the Figma "Overview" + "Specifications" pages.
+     sync.mjs fills it per model and prints it to a 2-page A4 PDF. -->
+<style>
+@font-face { font-family: InterX; src: url(fonts/Inter-Regular.otf); font-weight: 400; }
+@font-face { font-family: InterX; src: url(fonts/Inter-Medium.otf); font-weight: 500; }
+@font-face { font-family: InterX; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: InterX; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@page { size: 794px 1123px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: InterX, Inter, sans-serif; color: #1F1D24; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 794px; height: 1123px; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.pill { display: inline-flex; align-items: center; justify-content: center; background: #EE2830; color: #fff; font-weight: 700; border-radius: 4px; text-transform: uppercase; }
+
+/* ---- page 1: overview ---- */
+.hero { position: absolute; left: 0; top: 0; width: 794px; height: 353px; background: #2A2830; border-radius: 0 0 24px 24px; }
+.ov .pill { position: absolute; left: 40px; top: 36px; height: 28px; padding: 0 14px; font-size: 12px; letter-spacing: 3.3px; }
+.ov .grade { position: absolute; top: 38px; font-size: 19px; font-weight: 500; color: #D8D5E2; line-height: 24px; }
+.ov .model { position: absolute; left: 40px; top: 74px; font-size: 34px; font-weight: 700; color: #fff; letter-spacing: -0.2px; }
+.ov .sub { position: absolute; left: 40px; top: 131px; font-size: 16px; color: #B9B6C4; }
+.ov .logo { position: absolute; right: 41px; top: 38px; width: 84px; }
+.card { position: absolute; left: 68px; top: 249px; width: 658px; height: 401px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(20,18,30,.10); display: flex; align-items: center; justify-content: center; }
+.card img { max-width: 598px; max-height: 360px; }
+.mf { position: absolute; left: 48px; top: 676px; width: 698px; }
+.mf h3 { font-size: 12.5px; letter-spacing: 3.2px; color: #EE2830; font-weight: 700; padding-bottom: 7px; border-bottom: 2px solid #EE2830; }
+.mf .cols { display: flex; gap: 22px; }
+.mf .col { flex: 1; }
+.mf .row { display: flex; border-bottom: 1px solid #E1DFE8; padding: 8px 0 8px; font-size: 12.5px; line-height: 16.5px; }
+.mf .row .l { width: 126px; padding-right: 8px; color: #5A5666; }
+.mf .row .v { flex: 1; }
+.foot { position: absolute; left: 48px; right: 48px; top: 1047px; border-top: 1px solid #E1DFE8; padding-top: 12px; font-size: 11.5px; color: #6B6973; line-height: 15px; }
+
+/* ---- page 2: specifications ---- */
+.sp .pill { position: absolute; left: 48px; top: 36px; height: 22px; padding: 0 10px; font-size: 10px; letter-spacing: 2.6px; }
+.sp .grade { position: absolute; top: 37px; font-size: 13.5px; font-weight: 500; color: #5A5666; line-height: 20px; }
+.sp .model { position: absolute; left: 48px; top: 62px; font-size: 31px; font-weight: 700; letter-spacing: -0.2px; }
+.sp .title { position: absolute; right: 48px; top: 78px; font-size: 17px; color: #6B6973; }
+.sp .logo { position: absolute; right: 49px; top: 36px; width: 70px; }
+.sp .rule { position: absolute; left: 48px; right: 48px; top: 111px; border-top: 2px solid #1F1D24; }
+.sp .cols { position: absolute; left: 48px; top: 140px; width: 698px; display: flex; gap: 22px; }
+.sp .col { flex: 1; }
+.sec { margin-bottom: 18px; }
+.sec h4 { font-size: 10px; letter-spacing: 2.6px; color: #EE2830; font-weight: 700; padding-bottom: 5px; border-bottom: 1.5px solid #EE2830; text-transform: uppercase; }
+.sec .row { display: flex; border-bottom: 1px solid #E1DFE8; padding: 3.5px 0; font-size: 10px; line-height: 12.5px; }
+.sec .row .l { width: 104px; padding-right: 6px; color: #5A5666; }
+.sec .row .v { flex: 1; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rows = list => list.map(([l, v]) => `<div class="row"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div></div>`).join("");
+const LEFT = ["DISPLAY", "TOUCH", "SYSTEM"];
+// d = { model, line, grade, subtitle, photo, features:[[label,value]], sections:[[name,[[label,value]]]], footer:[lines] }
+window.render = d => {
+  const half = Math.ceil(d.features.length / 2);
+  const left = d.sections.filter(s => LEFT.includes(s[0])), right = d.sections.filter(s => !LEFT.includes(s[0]));
+  const sec = list => list.map(([n, r]) => `<div class="sec"><h4>${esc(n)}</h4>${rows(r)}</div>`).join("");
+  document.getElementById("out").innerHTML = `
+  <div class="page ov">
+    <div class="hero"></div>
+    <div class="pill">${esc(d.line)}</div><div class="grade">${esc(d.grade)}</div>
+    <img class="logo" src="logo.png">
+    <div class="model">${esc(d.model)}</div><div class="sub">${esc(d.subtitle)}</div>
+    <div class="card">${d.photo ? `<img src="${esc(d.photo)}">` : ""}</div>
+    <div class="mf"><h3>MAJOR FEATURES</h3><div class="cols"><div class="col">${rows(d.features.slice(0, half))}</div><div class="col">${rows(d.features.slice(half))}</div></div></div>
+    <div class="foot">Product specifications are subject to change without prior notice.</div>
+  </div>
+  <div class="page sp">
+    <div class="pill">${esc(d.line)}</div><div class="grade">${esc(d.grade)}</div>
+    <img class="logo" src="logo.png">
+    <div class="model">${esc(d.model)}</div><div class="title">Specifications</div><div class="rule"></div>
+    <div class="cols"><div class="col">${sec(left)}</div><div class="col">${sec(right)}</div></div>
+    <div class="foot">${d.footer.map(esc).join("<br>")}</div>
+  </div>`;
+  // place the grade text right after each pill
+  document.querySelectorAll(".page").forEach(p => { const pill = p.querySelector(".pill"); p.querySelector(".grade").style.left = (pill.offsetLeft + pill.offsetWidth + (p.classList.contains("ov") ? 29 : 10)) + "px"; });
+  return Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => document.fonts.ready);
+};
+</script>
+</body>
+</html>
